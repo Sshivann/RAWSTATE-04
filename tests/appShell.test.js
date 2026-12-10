@@ -50,6 +50,11 @@ describe('5-Act App Shell & Fallback Bootstrap', () => {
     ]) {
       expect(document.getElementById(id)).toBeTruthy();
     }
+
+    expect(document.getElementById('hotspot-layer').getAttribute('aria-hidden')).toBe('true');
+    const css = fs.readFileSync(path.resolve(process.cwd(), 'src/style.css'), 'utf-8');
+    expect(css).toMatch(/#hotspot-layer\s*\{[^}]*visibility:\s*hidden/s);
+    expect(css).toMatch(/#hotspot-layer\.is-visible\s*\{[^}]*visibility:\s*visible/s);
   });
 
   it('boots cleanly into .no-webgl fallback when WebGL is unavailable and renders commerce UI', async () => {
@@ -68,6 +73,26 @@ describe('5-Act App Shell & Fallback Bootstrap', () => {
       expect(document.querySelectorAll('#lookbook-strip .lookbook-card')).toHaveLength(2);
       expect(document.getElementById('preloader').classList.contains('is-done')).toBe(true);
 
+      app.destroy();
+    } finally {
+      HTMLCanvasElement.prototype.getContext = origGetContext;
+    }
+  });
+
+  it('falls back to .no-webgl and dismisses #preloader if WebGLRenderer creation throws', async () => {
+    const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+    document.documentElement.innerHTML = html;
+
+    const origGetContext = HTMLCanvasElement.prototype.getContext;
+    // Probe succeeds, then Three WebGLRenderer fails because fake context lacks WebGL APIs.
+    HTMLCanvasElement.prototype.getContext = (type) => (type === 'webgl2' ? {} : null);
+
+    try {
+      const { initApp } = await import('../src/main.js');
+      const app = initApp();
+
+      expect(document.body.classList.contains('no-webgl')).toBe(true);
+      expect(document.getElementById('preloader').classList.contains('is-done')).toBe(true);
       app.destroy();
     } finally {
       HTMLCanvasElement.prototype.getContext = origGetContext;

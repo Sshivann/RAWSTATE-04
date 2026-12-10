@@ -1,4 +1,5 @@
 import { VAULT_CODE, VAULT_STORAGE_KEY } from '../data/products.js';
+import { handleFocusTrapTab } from './focusTrap.js';
 
 const DROP_WINDOW_MS = 72 * 60 * 60 * 1000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -102,8 +103,11 @@ export function mountVault(elements, customStorage = null) {
     }
   }
 
+  let lastFocusedEl = null;
+
   function open() {
     if (!modal) return;
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (feedback) feedback.textContent = '';
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
@@ -114,6 +118,8 @@ export function mountVault(elements, customStorage = null) {
     if (!modal) return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
+    lastFocusedEl?.focus?.();
+    lastFocusedEl = null;
   }
 
   function handleSubmit(e) {
@@ -136,9 +142,12 @@ export function mountVault(elements, customStorage = null) {
   }
 
   function handleKeydown(e) {
-    if (e.key === 'Escape' && modal?.classList.contains('is-open')) {
+    if (!modal?.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
       close();
+      return;
     }
+    handleFocusTrapTab(e, modal.querySelector('.modal-panel') || modal);
   }
 
   for (const btn of triggerBtns) {

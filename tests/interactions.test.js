@@ -90,6 +90,53 @@ describe('Interactions & Raycast Safety (Review Focus #3 & #4)', () => {
     interactions.destroy();
     artifact.dispose();
   });
+
+  it('prevents #lab-drag-zone pointerdown and drag from firing onHotspotSelect while updating yaw', () => {
+    document.body.innerHTML = `<div id="lab-drag-zone"></div>`;
+    const labDragZone = document.getElementById('lab-drag-zone');
+
+    const artifact = createArtifact();
+    artifact.rig.updateMatrixWorld(true);
+    const camera = new THREE.PerspectiveCamera(35, 1.5, 0.1, 100);
+    camera.position.set(0, 0, 6);
+    camera.updateMatrixWorld(true);
+
+    const onHotspotSelect = vi.fn();
+    const interactions = createInteractions({
+      camera,
+      rig: artifact.rig,
+      interactables: artifact.interactables,
+      hoverTarget: artifact.hoverTarget,
+      labDragZone,
+      reducedMotion: false,
+      onHotspotSelect,
+    });
+
+    // Drag inside #lab-drag-zone directly over the centered mesh.
+    labDragZone.dispatchEvent(new MouseEvent('pointerdown', { clientX: 500, clientY: 250, bubbles: true }));
+    window.dispatchEvent(new MouseEvent('pointermove', { clientX: 580, clientY: 250, bubbles: true }));
+    window.dispatchEvent(new MouseEvent('pointerup', { clientX: 580, clientY: 250, bubbles: true }));
+
+    expect(interactions.getManualYaw()).toBeGreaterThan(0);
+    expect(onHotspotSelect).not.toHaveBeenCalled();
+
+    // Tap on open canvas at center (< 5px travel) resolves core hotspot on pointerup.
+    Object.defineProperty(window, 'innerWidth', { value: 1000, configurable: true });
+    Object.defineProperty(window, 'innerHeight', { value: 500, configurable: true });
+    document.body.dispatchEvent(new MouseEvent('pointerdown', { clientX: 500, clientY: 250, bubbles: true }));
+    document.body.dispatchEvent(new MouseEvent('pointerup', { clientX: 501, clientY: 251, bubbles: true }));
+    expect(onHotspotSelect).toHaveBeenCalledTimes(1);
+
+    // Drag across open canvas (> 5px travel) must not select hotspot.
+    onHotspotSelect.mockClear();
+    document.body.dispatchEvent(new MouseEvent('pointerdown', { clientX: 500, clientY: 250, bubbles: true }));
+    document.body.dispatchEvent(new MouseEvent('pointermove', { clientX: 540, clientY: 250, bubbles: true }));
+    document.body.dispatchEvent(new MouseEvent('pointerup', { clientX: 540, clientY: 250, bubbles: true }));
+    expect(onHotspotSelect).not.toHaveBeenCalled();
+
+    interactions.destroy();
+    artifact.dispose();
+  });
 });
 
 describe('GSAP Scroll Timeline (Review Focus #4)', () => {
@@ -121,6 +168,36 @@ describe('GSAP Scroll Timeline (Review Focus #4)', () => {
     expect(reduced.timeline).toBeNull();
     expect(artifact.parts.corePlate.position.z).toBe(0);
     reduced.destroy();
+    artifact.dispose();
+  });
+
+  it('resets exploded sub-assembly transforms before rebuilding timeline on resize', () => {
+    document.body.innerHTML = `<main class="content"><section id="act-hero"></section></main>`;
+    const artifact = createArtifact();
+    const camera = new THREE.PerspectiveCamera(35, 1.5, 0.1, 100);
+    camera.position.set(0, 0, 6);
+
+    // Simulate mid-Act-02 exploded positions prior to resize rebuild.
+    artifact.parts.corePlate.position.set(0, 0, -0.52);
+    artifact.parts.gimbalRing.rotation.set(0, 0, Math.PI * 0.48);
+    artifact.parts.fastenerArray.position.set(0, 0, 0.36);
+    artifact.parts.shieldArc.position.set(-0.18, 0, 0.78);
+
+    const rebuilt = createScrollTimeline({
+      artifactGroup: artifact.artifactGroup,
+      parts: artifact.parts,
+      camera,
+      baseCameraZ: 6,
+      reducedMotion: false,
+    });
+
+    expect(artifact.parts.corePlate.position.z).toBe(0);
+    expect(artifact.parts.gimbalRing.rotation.z).toBeCloseTo(Math.PI * 0.12, 4);
+    expect(artifact.parts.fastenerArray.position.z).toBe(0);
+    expect(artifact.parts.shieldArc.position.x).toBe(0);
+    expect(artifact.parts.shieldArc.position.z).toBeCloseTo(0.26, 4);
+
+    rebuilt.destroy();
     artifact.dispose();
   });
 });

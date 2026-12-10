@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 const INTERACTIVE_SELECTOR =
-  'button, a, input, select, textarea, .drawer, .modal, .ui-interactive';
+  'button, a, input, select, textarea, .drawer, .modal, .ui-interactive, #lab-drag-zone, .lab-drag-zone';
 
 /**
  * Return true if the DOM event target belongs to interactive UI chrome that must stay unblocked.
@@ -56,6 +56,7 @@ export function createInteractions({
   let targetYaw = 0;
   let dragging = false;
   let lastDragX = 0;
+  let downPoint = null;
 
   function onPointerMove(e) {
     const w = window.innerWidth || 1440;
@@ -73,7 +74,19 @@ export function createInteractions({
   }
 
   function onPointerDown(e) {
-    if (isInteractiveTarget(e.target)) return;
+    if (dragging || isInteractiveTarget(e.target)) {
+      downPoint = null;
+      return;
+    }
+    downPoint = { x: e.clientX, y: e.clientY };
+  }
+
+  function onPointerUp(e) {
+    if (!downPoint) return;
+    const moved = Math.hypot(e.clientX - downPoint.x, e.clientY - downPoint.y);
+    downPoint = null;
+    if (moved >= 5 || isInteractiveTarget(e.target)) return;
+
     const w = window.innerWidth || 1440;
     const h = window.innerHeight || 900;
     const ndc = normalizePointer(e.clientX, e.clientY, w, h);
@@ -89,6 +102,8 @@ export function createInteractions({
 
   function onLabPointerDown(e) {
     if (e.isPrimary === false) return;
+    e.stopPropagation();
+    downPoint = null;
     dragging = true;
     lastDragX = e.clientX;
     labDragZone?.classList.add('is-dragging');
@@ -109,6 +124,7 @@ export function createInteractions({
 
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('pointerdown', onPointerDown, { passive: true });
+  window.addEventListener('pointerup', onPointerUp, { passive: true });
 
   if (labDragZone) {
     labDragZone.addEventListener('pointerdown', onLabPointerDown);
@@ -149,6 +165,7 @@ export function createInteractions({
   function destroy() {
     window.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('pointerdown', onPointerDown);
+    window.removeEventListener('pointerup', onPointerUp);
     if (labDragZone) {
       labDragZone.removeEventListener('pointerdown', onLabPointerDown);
       window.removeEventListener('pointermove', onLabPointerMove);

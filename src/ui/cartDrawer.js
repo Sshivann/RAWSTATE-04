@@ -3,6 +3,7 @@ import {
   SHIPPING_THRESHOLD,
   BAG_STORAGE_KEY,
 } from '../data/products.js';
+import { handleFocusTrapTab } from './focusTrap.js';
 
 const PRODUCT_BY_ID = new Map(CAPSULE_PRODUCTS.map((p) => [p.id, p]));
 
@@ -206,8 +207,11 @@ export function mountCartDrawer(elements, store, getVaultStatus = () => false) {
     }
   }
 
+  let lastFocusedEl = null;
+
   function open() {
     if (!drawer) return;
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (receiptEl) receiptEl.textContent = '';
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false');
@@ -219,6 +223,8 @@ export function mountCartDrawer(elements, store, getVaultStatus = () => false) {
     if (!drawer) return;
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
+    lastFocusedEl?.focus?.();
+    lastFocusedEl = null;
   }
 
   itemsContainer?.addEventListener('click', (e) => {
@@ -248,9 +254,12 @@ export function mountCartDrawer(elements, store, getVaultStatus = () => false) {
   backdrop?.addEventListener('click', close);
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer?.classList.contains('is-open')) {
+    if (!drawer?.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
       close();
+      return;
     }
+    handleFocusTrapTab(e, drawer.querySelector('.drawer-panel') || drawer);
   });
 
   render();

@@ -141,9 +141,23 @@ export function initApp() {
     };
   }
 
-  const sceneApi = createScene(canvas);
-  const artifact = createArtifact();
-  sceneApi.scene.add(artifact.rig);
+  let sceneApi = null;
+  let artifact = null;
+  try {
+    sceneApi = createScene(canvas);
+    artifact = createArtifact();
+    sceneApi.scene.add(artifact.rig);
+  } catch {
+    artifact?.dispose();
+    sceneApi?.dispose();
+    document.body.classList.add('no-webgl');
+    dismissPreloader();
+    return {
+      destroy: () => {
+        vault.destroy();
+      },
+    };
+  }
 
   const hotspotLayer = document.getElementById('hotspot-layer');
   const navLinks = Array.from(document.querySelectorAll('.top-nav a[data-nav]'));
@@ -151,8 +165,10 @@ export function initApp() {
 
   function handleActChange(nextAct) {
     activeAct = nextAct;
+    const showHotspots = nextAct === 'deconstruct';
     if (hotspotLayer) {
-      hotspotLayer.classList.toggle('is-visible', nextAct === 'deconstruct');
+      hotspotLayer.classList.toggle('is-visible', showHotspots);
+      hotspotLayer.setAttribute('aria-hidden', String(!showHotspots));
     }
     for (const link of navLinks) {
       link.classList.toggle('is-active', link.dataset.nav === nextAct);

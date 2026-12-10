@@ -28,6 +28,10 @@ export function createScrollTimeline({
 
   artifactGroup.position.set(heroX, heroY, 0);
   artifactGroup.rotation.set(0.14, -0.34, 0.04);
+  parts.corePlate.position.set(0, 0, 0);
+  parts.gimbalRing.rotation.set(0, 0, Math.PI * 0.12);
+  parts.fastenerArray.position.set(0, 0, 0);
+  parts.shieldArc.position.set(0, 0, 0.26);
   camera.position.set(0, 0, baseCameraZ);
 
   if (shadowPlane) {

@@ -112,6 +112,63 @@ describe('Cart store & Drawer (Review Focus #1 & #5)', () => {
     expect(elements.receiptEl.textContent).toMatch(/ORDER #RS04-/);
     expect(elements.receiptEl.textContent).toMatch(/PRIORITY DISPATCH/);
   });
+
+  it('traps Tab focus inside Bag Drawer and restores focus to opener on close', () => {
+    document.body.innerHTML = `
+      <button id="bag-toggle">BAG (<span id="bag-count">0</span>)</button>
+      <aside id="bag-drawer" aria-hidden="true">
+        <div id="bag-backdrop"></div>
+        <div class="drawer-panel">
+          <button id="bag-close">X</button>
+          <div id="bag-items"></div>
+          <div id="bag-shipping-bar"></div>
+          <div id="bag-shipping-text"></div>
+          <div id="bag-subtotal">$0</div>
+          <div id="bag-receipt"></div>
+          <button id="checkout-btn">RESERVE DROP</button>
+        </div>
+      </aside>
+    `;
+
+    const toggleBtn = document.getElementById('bag-toggle');
+    const closeBtn = document.getElementById('bag-close');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const store = createCartStore(createMemoryStorage());
+    store.addItem('rs04-tee', 'M');
+
+    const drawer = mountCartDrawer(
+      {
+        drawer: document.getElementById('bag-drawer'),
+        toggleBtn,
+        closeBtn,
+        backdrop: document.getElementById('bag-backdrop'),
+        countBadge: document.getElementById('bag-count'),
+        itemsContainer: document.getElementById('bag-items'),
+        shippingBar: document.getElementById('bag-shipping-bar'),
+        shippingText: document.getElementById('bag-shipping-text'),
+        subtotalEl: document.getElementById('bag-subtotal'),
+        receiptEl: document.getElementById('bag-receipt'),
+        checkoutBtn,
+      },
+      store,
+      () => false
+    );
+
+    toggleBtn.focus();
+    drawer.open();
+    expect(document.activeElement).toBe(closeBtn);
+
+    // Shift+Tab from first focusable wraps to last focusable (#checkout-btn).
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, cancelable: true }));
+    expect(document.activeElement).toBe(checkoutBtn);
+
+    // Tab from last focusable wraps back to first focusable (#bag-close).
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: false, cancelable: true }));
+    expect(document.activeElement).toBe(closeBtn);
+
+    drawer.close();
+    expect(document.activeElement).toBe(toggleBtn);
+  });
 });
 
 describe('Catalog UI', () => {
@@ -196,6 +253,63 @@ describe('Vault 04 UI & Countdown', () => {
     expect(vault.isUnlocked()).toBe(true);
     expect(elements.statusBadge.textContent).toMatch(/ACCESS GRANTED \/\/ PRIORITY DISPATCH/);
     expect(subscriber).toHaveBeenCalledWith(true);
+
+    vault.destroy();
+    vi.useRealTimers();
+  });
+
+  it('traps Tab focus inside Vault Modal and restores focus to opener on Escape', () => {
+    document.body.innerHTML = `
+      <span id="drop-countdown"></span>
+      <button id="vault-trigger">VAULT</button>
+      <div id="vault-status-badge"></div>
+      <div id="vault-modal" aria-hidden="true">
+        <div id="vault-backdrop"></div>
+        <div class="modal-panel">
+          <button id="vault-close">X</button>
+          <form id="vault-form">
+            <input id="vault-input" />
+            <button id="vault-submit" type="submit">UNLOCK</button>
+          </form>
+          <p id="vault-feedback"></p>
+        </div>
+      </div>
+    `;
+
+    const trigger = document.getElementById('vault-trigger');
+    const closeBtn = document.getElementById('vault-close');
+    const submitBtn = document.getElementById('vault-submit');
+
+    const vault = mountVault(
+      {
+        countdownEl: document.getElementById('drop-countdown'),
+        triggerBtns: [trigger],
+        statusBadge: document.getElementById('vault-status-badge'),
+        modal: document.getElementById('vault-modal'),
+        backdrop: document.getElementById('vault-backdrop'),
+        closeBtn,
+        form: document.getElementById('vault-form'),
+        input: document.getElementById('vault-input'),
+        feedback: document.getElementById('vault-feedback'),
+      },
+      createMemoryStorage()
+    );
+
+    trigger.focus();
+    vault.open();
+
+    // Tab from last focusable (#vault-submit) wraps to first focusable (#vault-close).
+    submitBtn.focus();
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: false, cancelable: true }));
+    expect(document.activeElement).toBe(closeBtn);
+
+    // Shift+Tab from first wraps back to last (#vault-submit).
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, cancelable: true }));
+    expect(document.activeElement).toBe(submitBtn);
+
+    // Escape closes and restores focus to opener (#vault-trigger).
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+    expect(document.activeElement).toBe(trigger);
 
     vault.destroy();
     vi.useRealTimers();
