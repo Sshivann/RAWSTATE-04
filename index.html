@@ -8,6 +8,12 @@
       name="description"
       content="RAWSTATE // 04 — Interactive 3D streetwear capsule drop engineered for concrete and chrome."
     />
+    <meta property="og:title" content="RAWSTATE // 04 — Capsule Drop 04" />
+    <meta
+      property="og:description"
+      content="Explore the TYPE-04 interactive 3D architecture and shop Capsule Drop 04."
+    />
+    <meta property="og:image" content="/images/hero-poster.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,12 +22,263 @@
     />
   </head>
   <body>
+    <div id="preloader" aria-hidden="false">
+      <div class="preloader-inner">
+        <div class="preloader-meta">
+          <span>RAWSTATE // 04</span>
+          <span>LOADING TYPE-04 RIG</span>
+        </div>
+        <div class="preloader-track">
+          <div class="preloader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="poster-fallback" aria-hidden="true">
+      <img src="/images/hero-poster.png" alt="RAWSTATE Type-04 Hardware Monolith" />
+    </div>
+
     <canvas
       id="webgl"
       role="img"
       aria-label="Interactive 3D RAWSTATE Capsule 04 modular artifact"
     ></canvas>
-    <main class="content"></main>
+
+    <div id="hotspot-layer" aria-label="3D hardware specification pins">
+      <button type="button" class="hotspot-pin" data-hotspot="core">
+        <span class="hotspot-dot"></span>
+        <span>01 CORE</span>
+      </button>
+      <button type="button" class="hotspot-pin" data-hotspot="ring">
+        <span class="hotspot-dot"></span>
+        <span>02 RING</span>
+      </button>
+      <button type="button" class="hotspot-pin" data-hotspot="seal">
+        <span class="hotspot-dot"></span>
+        <span>03 SEAL</span>
+      </button>
+    </div>
+
+    <header class="top-bar ui-interactive">
+      <div class="top-bar-left">
+        <a href="#act-hero" class="brand-mark">RAWSTATE // 04</a>
+        <span id="vault-status-badge" class="status-pill">PUBLIC DROP WINDOW // LIVE</span>
+      </div>
+
+      <nav class="top-nav" aria-label="Capsule navigation">
+        <a href="#act-hero" data-nav="hero" class="is-active">01 HERO</a>
+        <a href="#act-deconstruct" data-nav="deconstruct">02 SPECS</a>
+        <a href="#act-lab" data-nav="lab">03 LAB</a>
+        <a href="#act-drop" data-nav="drop">04 DROP</a>
+        <a href="#act-vault" data-nav="vault">05 VAULT</a>
+      </nav>
+
+      <div class="top-bar-right">
+        <div class="countdown-chip" aria-label="Drop window timer">
+          <span class="countdown-label">ENDS</span>
+          <span id="drop-countdown">72:00:00:00</span>
+        </div>
+        <button type="button" id="nav-vault-btn" class="ghost-btn">VAULT</button>
+        <button type="button" id="bag-toggle" class="solid-btn">
+          BAG (<span id="bag-count">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section id="act-hero" class="act act-hero">
+        <div class="hero-copy ui-interactive">
+          <p class="eyebrow">CAPSULE DROP // 04 — CONCRETE &amp; CHROME ARCHITECTURE</p>
+          <h1 class="hero-title">
+            ENGINEERED<br />
+            <em class="serif-italic">for</em> CONCRETE.
+          </h1>
+          <p class="hero-lead">
+            Heavyweight 580GSM fleece, 3-layer storm membranes, and Grade-5 CNC hardware assembled
+            around the modular Type-04 chassis.
+          </p>
+          <div class="hero-actions">
+            <a href="#act-drop" id="explore-drop-btn" class="primary-cta">SHOP CAPSULE 04</a>
+            <a href="#act-deconstruct" id="explore-deconstruct-btn" class="secondary-cta"
+              >DECONSTRUCT HARDWARE</a
+            >
+          </div>
+        </div>
+        <div class="hero-scroll-cue">
+          <span>MOVE CURSOR TO INSPECT</span>
+          <span>SCROLL TO DECONSTRUCT ↓</span>
+        </div>
+      </section>
+
+      <section id="act-deconstruct" class="act act-deconstruct">
+        <div class="deconstruct-panel ui-interactive">
+          <p class="eyebrow">02 // HARDWARE DECONSTRUCTION</p>
+          <h2 class="section-title">
+            BUILT LIKE <em class="serif-italic">armor</em>, WORN ON STREET.
+          </h2>
+          <p class="section-sub">
+            Tap a 3D pin on the exploded assembly—or select a component below—to inspect material
+            tolerances built into Drop 04 outerwear.
+          </p>
+          <div class="spec-tabs" id="spec-tabs" role="tablist" aria-label="Artifact sub-assemblies">
+            <button type="button" class="spec-tab is-active" data-hotspot="core">01 CORE</button>
+            <button type="button" class="spec-tab" data-hotspot="ring">02 RING</button>
+            <button type="button" class="spec-tab" data-hotspot="seal">03 SEAL</button>
+          </div>
+          <div id="hotspot-readout" class="spec-readout">
+            <div class="spec-readout-code">SPEC // 01</div>
+            <h3 id="hotspot-title">BALLISTIC CORE CHASSIS</h3>
+            <p id="hotspot-detail">
+              Forged 6061-T6 core slab with Type-04 datum reliefs and micro-bead obsidian anodizing.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="act-lab" class="act act-lab">
+        <div id="lab-drag-zone" class="lab-drag-zone" aria-label="Drag horizontally to spin 3D model">
+          <div class="drag-reticle">
+            <span>360° AXIS STAGE</span>
+            <span>DRAG HORIZONTALLY TO ROTATE</span>
+          </div>
+        </div>
+
+        <div class="lab-panel ui-interactive">
+          <p class="eyebrow">03 // LIVE MATERIAL LAB</p>
+          <h2 class="section-title">
+            FINISH <em class="serif-italic">calibration</em>.
+          </h2>
+          <p class="section-sub">
+            Switch real-time PBR surface calibrations on the Type-04 centerpiece under studio AgX
+            optics.
+          </p>
+          <div class="preset-grid" id="preset-grid" role="group" aria-label="Material finishes">
+            <button type="button" class="preset-btn is-active" data-preset="obsidian">
+              <span class="preset-swatch" style="background: #16161b"></span>
+              <span>OBSIDIAN MATTE</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="chrome">
+              <span class="preset-swatch" style="background: #d8dae0"></span>
+              <span>RAW CHROME</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="vermilion">
+              <span class="preset-swatch" style="background: #ff5a36"></span>
+              <span>SIGNAL VERMILION</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="holo">
+              <span
+                class="preset-swatch"
+                style="background: linear-gradient(135deg, #27324d, #6ee7ff)"
+              ></span>
+              <span>HOLOGRAPHIC VOID</span>
+            </button>
+          </div>
+          <div class="lab-telemetry">
+            <span id="lab-active-code">MAT // 01 — OBSIDIAN MATTE</span>
+            <span id="lab-render-stats">AgX STUDIO · 60FPS TARGET</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="act-drop" class="act act-drop">
+        <div class="section-header ui-interactive">
+          <div>
+            <p class="eyebrow">04 // CAPSULE DROP 04</p>
+            <h2 class="section-title">LIMITED <em class="serif-italic">issue</em> ARCHIVE.</h2>
+          </div>
+          <p class="shipping-note">COMPLIMENTARY EXPRESS DISPATCH ON ORDERS $300+</p>
+        </div>
+        <div id="catalog-grid" class="catalog-grid"></div>
+      </section>
+
+      <section id="act-vault" class="act act-vault">
+        <div class="vault-banner ui-interactive">
+          <div>
+            <p class="eyebrow">05 // VAULT 04 + LOOKBOOK</p>
+            <h2 class="section-title">
+              PRIORITY <em class="serif-italic">dispatch</em> ACCESS.
+            </h2>
+            <p class="section-sub">
+              Unlock early-dispatch stamping across Capsule 04 orders using access code
+              <strong>RAW04</strong> or your email.
+            </p>
+          </div>
+          <button type="button" id="footer-vault-btn" class="primary-cta">ENTER VAULT 04</button>
+        </div>
+
+        <div id="lookbook-strip" class="lookbook-strip"></div>
+
+        <footer class="site-footer ui-interactive">
+          <span>RAWSTATE // 04 — CONCRETE &amp; CHROME ARCHITECTURE</span>
+          <span>DEMO DROP EXPERIENCE · ALL SPECIFICATIONS SUBJECT TO ISSUE 04</span>
+        </footer>
+      </section>
+    </main>
+
+    <aside id="bag-drawer" class="drawer" aria-hidden="true" aria-label="Shopping Bag">
+      <div id="bag-backdrop" class="drawer-backdrop"></div>
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <p class="eyebrow">CAPSULE 04 // ORDER BAG</p>
+            <h2>YOUR BAG</h2>
+          </div>
+          <button type="button" id="bag-close" class="icon-close" aria-label="Close bag">✕</button>
+        </div>
+
+        <div class="shipping-meter">
+          <div id="bag-shipping-text" class="shipping-meter-text">
+            ADD $300 FOR FREE EXPRESS DISPATCH
+          </div>
+          <div class="shipping-track">
+            <div id="bag-shipping-bar" class="shipping-fill"></div>
+          </div>
+        </div>
+
+        <div id="bag-items" class="bag-items"></div>
+
+        <div class="drawer-footer">
+          <div class="subtotal-row">
+            <span>ESTIMATED SUBTOTAL</span>
+            <strong id="bag-subtotal">$0</strong>
+          </div>
+          <div id="bag-receipt" class="bag-receipt" aria-live="polite"></div>
+          <button type="button" id="checkout-btn" class="primary-cta full-width">
+            RESERVE DROP
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="vault-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="vault-title">
+      <div id="vault-backdrop" class="modal-backdrop"></div>
+      <div class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">EARLY ACCESS // VAULT 04</p>
+            <h2 id="vault-title">PRIORITY DISPATCH</h2>
+          </div>
+          <button type="button" id="vault-close" class="icon-close" aria-label="Close vault">
+            ✕
+          </button>
+        </div>
+        <p class="modal-desc">
+          Enter your email or demo code <strong>RAW04</strong> to attach Priority Dispatch status to
+          your Drop 04 reservation.
+        </p>
+        <form id="vault-form" class="vault-form" novalidate>
+          <input
+            id="vault-input"
+            type="text"
+            placeholder="EMAIL OR CODE (RAW04)"
+            autocomplete="off"
+          />
+          <button type="submit" class="primary-cta">UNLOCK ACCESS</button>
+        </form>
+        <p id="vault-feedback" class="vault-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
