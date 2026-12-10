@@ -25,11 +25,17 @@ describe('TYPE-04 3D Artifact & GLB Hook', () => {
     artifact.dispose();
   });
 
-  it('stays well under the 80,000 triangle budget', () => {
+  it('stays well under the 80,000 triangle budget and uses sculpted non-box sigil geometry', () => {
     const artifact = createArtifact();
     const triangles = artifact.getTriangleCount();
-    expect(triangles).toBeGreaterThan(500);
+    expect(triangles).toBeGreaterThan(1500);
     expect(triangles).toBeLessThan(80000);
+
+    const innerMesh = artifact.parts.corePlate.children.find((c) => c.isMesh);
+    expect(innerMesh).toBeInstanceOf(THREE.Mesh);
+    expect(innerMesh.name).toBe('innerSigil');
+    expect(innerMesh.geometry.attributes.position.count).toBeGreaterThan(60);
+    expect(artifact.parts.corePlate.geometry.attributes.position.count).toBeGreaterThan(200);
     artifact.dispose();
   });
 

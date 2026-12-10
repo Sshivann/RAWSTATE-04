@@ -211,11 +211,27 @@ button {
 }
 
 .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 14px;
   letter-spacing: 0.08em;
   white-space: nowrap;
+}
+
+.brand-sigil {
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+
+.brand-mark:hover .brand-sigil {
+  transform: rotate(90deg);
+}
+
+.brand-num {
+  color: var(--accent);
 }
 
 .status-pill {
