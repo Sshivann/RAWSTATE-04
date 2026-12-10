@@ -41,15 +41,23 @@ describe('5-Act App Shell & Fallback Bootstrap', () => {
     }
 
     for (const id of [
+      'announcement-bar',
+      'saved-toggle',
       'hotspot-layer',
       'lab-drag-zone',
       'catalog-grid',
-      'lookbook-strip',
+      'act-editorial',
+      'manifesto-carousel',
+      'footer-newsletter-form',
+      'currency-select',
       'bag-drawer',
       'vault-modal',
+      'fit-verify-modal',
     ]) {
       expect(document.getElementById(id)).toBeTruthy();
     }
+
+    expect(document.getElementById('act-drop').classList.contains('gallery-light')).toBe(true);
 
     expect(document.querySelector('.brand-mark svg')).toBeTruthy();
     expect(document.getElementById('hotspot-layer').getAttribute('aria-hidden')).toBe('true');
@@ -71,7 +79,7 @@ describe('5-Act App Shell & Fallback Bootstrap', () => {
 
       expect(document.body.classList.contains('no-webgl')).toBe(true);
       expect(document.querySelectorAll('#catalog-grid .product-card')).toHaveLength(4);
-      expect(document.querySelectorAll('#lookbook-strip .lookbook-card')).toHaveLength(2);
+      expect(document.querySelectorAll('#act-editorial .editorial-split-card')).toHaveLength(2);
       expect(document.getElementById('preloader').classList.contains('is-done')).toBe(true);
 
       app.destroy();

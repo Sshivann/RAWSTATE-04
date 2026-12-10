@@ -3,7 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 let registered = false;
 
-const ACT_IDS = ['hero', 'deconstruct', 'lab', 'drop', 'vault'];
+const ACT_IDS = ['hero', 'deconstruct', 'lab', 'drop', 'editorial', 'vault'];
 
 /**
  * Create the 5-act scroll choreography driving artifactGroup, exploded parts, and camera.
@@ -45,6 +45,7 @@ export function createScrollTimeline({
     { id: '#act-deconstruct', act: 'deconstruct' },
     { id: '#act-lab', act: 'lab' },
     { id: '#act-drop', act: 'drop' },
+    { id: '#act-editorial', act: 'editorial' },
     { id: '#act-vault', act: 'vault' },
   ];
 
@@ -70,12 +71,14 @@ export function createScrollTimeline({
     };
   }
 
+  const dropEl = document.querySelector('#act-drop');
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
       trigger: '.content',
       start: 'top top',
-      end: 'bottom bottom',
+      endTrigger: dropEl || '.content',
+      end: dropEl ? 'bottom 85%' : 'bottom bottom',
       scrub: 1,
       onUpdate: (self) => {
         if (!triggers.length && onActChange) {

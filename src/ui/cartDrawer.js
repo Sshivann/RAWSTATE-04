@@ -2,6 +2,7 @@ import {
   CAPSULE_PRODUCTS,
   SHIPPING_THRESHOLD,
   BAG_STORAGE_KEY,
+  formatPrice,
 } from '../data/products.js';
 import { handleFocusTrapTab } from './focusTrap.js';
 
@@ -142,7 +143,12 @@ function buildReservationCode() {
 /**
  * Mount the slide-over Bag Drawer UI and wire quantity/checkout events.
  */
-export function mountCartDrawer(elements, store, getVaultStatus = () => false) {
+export function mountCartDrawer(
+  elements,
+  store,
+  getVaultStatus = () => false,
+  getCurrency = () => 'USD'
+) {
   const {
     drawer,
     toggleBtn,
@@ -160,15 +166,16 @@ export function mountCartDrawer(elements, store, getVaultStatus = () => false) {
   function render() {
     const items = store.getItems();
     const summary = store.getSummary();
+    const currency = getCurrency();
 
     if (countBadge) countBadge.textContent = String(summary.count);
-    if (subtotalEl) subtotalEl.textContent = `$${summary.subtotal}`;
+    if (subtotalEl) subtotalEl.textContent = formatPrice(summary.subtotal, currency);
     if (shippingBar) shippingBar.style.width = `${summary.shippingProgress}%`;
     if (shippingText) {
       shippingText.textContent =
         summary.remainingForFreeShipping === 0
           ? 'COMPLIMENTARY EXPRESS DISPATCH UNLOCKED'
-          : `ADD $${summary.remainingForFreeShipping} FOR FREE EXPRESS DISPATCH`;
+          : `ADD ${formatPrice(summary.remainingForFreeShipping, currency)} FOR FREE EXPRESS DISPATCH`;
     }
     if (checkoutBtn) checkoutBtn.disabled = summary.count === 0;
 
@@ -201,7 +208,7 @@ export function mountCartDrawer(elements, store, getVaultStatus = () => false) {
             <button type="button" class="remove-btn" data-action="remove" data-id="${item.id}" data-size="${item.size}">REMOVE</button>
           </div>
         </div>
-        <div class="bag-item-price">$${product.price * item.qty}</div>
+        <div class="bag-item-price">${formatPrice(product.price * item.qty, currency)}</div>
       `;
       itemsContainer.appendChild(row);
     }

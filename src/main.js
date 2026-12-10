@@ -7,7 +7,9 @@ import {
   CAPSULE_PRODUCTS,
   MATERIAL_PRESETS,
   HOTSPOTS,
-  LOOKBOOK_FRAMES,
+  DISPATCH_MESSAGES,
+  EDITORIAL_SPLITS,
+  MANIFESTO_SLIDES,
 } from './data/products.js';
 import {
   hasWebGL,
@@ -21,23 +23,37 @@ import { createScrollTimeline } from './scene/scrollTimeline.js';
 import { createCartStore, mountCartDrawer } from './ui/cartDrawer.js';
 import { mountCatalog } from './ui/catalog.js';
 import { mountVault } from './ui/vault.js';
+import { createWishlistStore } from './ui/wishlist.js';
+import { mountFitVerifyModal } from './ui/fitVerify.js';
+import {
+  mountAnnouncementBar,
+  mountManifestoCarousel,
+  mountNewsletterForm,
+} from './ui/showcase.js';
 
 const HOTSPOT_BY_ID = new Map(HOTSPOTS.map((h) => [h.id, h]));
 
-function renderLookbookStrip(container) {
+function renderEditorialSplits(container, splits, onFilterClick) {
   if (!container) return;
   container.replaceChildren();
-  for (const frame of LOOKBOOK_FRAMES) {
-    const figure = document.createElement('figure');
-    figure.className = 'lookbook-card ui-interactive';
-    figure.innerHTML = `
-      <img src="${frame.image}" alt="${frame.alt}" loading="lazy" width="800" height="500" />
-      <figcaption>
-        <strong>${frame.code}</strong>
-        <span>${frame.caption}</span>
-      </figcaption>
+  for (const item of splits) {
+    const card = document.createElement('article');
+    card.className = 'editorial-split-card ui-interactive';
+    card.innerHTML = `
+      <img src="${item.image}" alt="${item.alt}" loading="lazy" width="900" height="560" />
+      <div class="editorial-split-overlay">
+        <span class="editorial-split-tag">${item.tag}</span>
+        <h3 class="editorial-split-title">${item.title}</h3>
+        <button type="button" class="editorial-split-cta" data-filter-target="${item.filterKey}">
+          ${item.cta}
+        </button>
+      </div>
     `;
-    container.appendChild(figure);
+    card.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter-target]');
+      if (btn) onFilterClick?.(btn.dataset.filterTarget);
+    });
+    container.appendChild(card);
   }
 }
 
@@ -52,7 +68,7 @@ function dismissPreloader() {
 }
 
 /**
- * Bootstrap RAWSTATE // 04 storefront, vault, scroll choreography, and WebGL scene.
+ * Bootstrap RAWSTATE // 04 storefront, vault, editorial showcase, and WebGL scene.
  */
 export function initApp() {
   const reducedMotion = isReducedMotion();
@@ -60,11 +76,22 @@ export function initApp() {
     document.body.classList.add('poster-capture');
   }
 
+  let activeCurrency = 'USD';
+  let activeFilter = 'all';
+
+  const ticker = mountAnnouncementBar({
+    textEl: document.getElementById('announcement-text'),
+    prevBtn: document.getElementById('ticker-prev'),
+    nextBtn: document.getElementById('ticker-next'),
+    messages: DISPATCH_MESSAGES,
+  });
+
   const vault = mountVault({
     countdownEl: document.getElementById('drop-countdown'),
     triggerBtns: [
       document.getElementById('nav-vault-btn'),
       document.getElementById('footer-vault-btn'),
+      document.getElementById('footer-vault-link'),
     ],
     statusBadge: document.getElementById('vault-status-badge'),
     modal: document.getElementById('vault-modal'),
@@ -73,6 +100,30 @@ export function initApp() {
     form: document.getElementById('vault-form'),
     input: document.getElementById('vault-input'),
     feedback: document.getElementById('vault-feedback'),
+  });
+
+  const fitVerify = mountFitVerifyModal({
+    modal: document.getElementById('fit-verify-modal'),
+    backdrop: document.getElementById('fv-backdrop'),
+    closeBtn: document.getElementById('fv-close'),
+    fitTriggers: [
+      document.getElementById('drop-fit-btn'),
+      document.getElementById('footer-fit-btn'),
+    ],
+    verifyTriggers: [
+      document.getElementById('drop-verify-btn'),
+      document.getElementById('footer-verify-btn'),
+    ],
+    tabs: Array.from(document.querySelectorAll('#fit-verify-modal .fv-tab')),
+    fitPanel: document.getElementById('fv-panel-fit'),
+    verifyPanel: document.getElementById('fv-panel-verify'),
+    unitCmBtn: document.getElementById('unit-cm'),
+    unitInBtn: document.getElementById('unit-in'),
+    fitTableBody: document.getElementById('fit-table-body'),
+    serialForm: document.getElementById('serial-form'),
+    serialInput: document.getElementById('serial-input'),
+    serialResult: document.getElementById('serial-result'),
+    sampleBtns: Array.from(document.querySelectorAll('[data-serial-sample]')),
   });
 
   const cartStore = createCartStore();
@@ -91,15 +142,112 @@ export function initApp() {
       checkoutBtn: document.getElementById('checkout-btn'),
     },
     cartStore,
-    vault.isUnlocked
+    vault.isUnlocked,
+    () => activeCurrency
   );
 
-  mountCatalog(document.getElementById('catalog-grid'), CAPSULE_PRODUCTS, (id, size) => {
-    cartStore.addItem(id, size);
-    bagDrawer.open();
+  const wishlist = createWishlistStore();
+  const savedCountEl = document.getElementById('saved-count');
+  const catalogGrid = document.getElementById('catalog-grid');
+  const filterBtns = Array.from(document.querySelectorAll('.filter-chip[data-filter]'));
+
+  function syncSavedCount() {
+    if (savedCountEl) savedCountEl.textContent = String(wishlist.getCount());
+  }
+
+  function renderCatalogGrid() {
+    const savedIds = wishlist.getIds();
+    const filtered = CAPSULE_PRODUCTS.filter((item) => {
+      if (activeFilter === 'saved') return savedIds.includes(item.id);
+      if (activeFilter === 'outerwear' || activeFilter === 'fleece') {
+        return item.category === activeFilter;
+      }
+      return true;
+    });
+
+    for (const btn of filterBtns) {
+      btn.classList.toggle('is-active', btn.dataset.filter === activeFilter);
+    }
+
+    mountCatalog(
+      catalogGrid,
+      filtered,
+      (id, size) => {
+        cartStore.addItem(id, size);
+        bagDrawer.open();
+      },
+      {
+        savedIds,
+        currency: activeCurrency,
+        onSaveToggle: (id) => {
+          wishlist.toggle(id);
+          syncSavedCount();
+          if (activeFilter === 'saved') renderCatalogGrid();
+        },
+      }
+    );
+  }
+
+  syncSavedCount();
+  renderCatalogGrid();
+
+  for (const btn of filterBtns) {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter || 'all';
+      renderCatalogGrid();
+    });
+  }
+
+  const currencySelect = document.getElementById('currency-select');
+  currencySelect?.addEventListener('change', () => {
+    activeCurrency = currencySelect.value || 'USD';
+    renderCatalogGrid();
+    bagDrawer.render();
   });
 
-  renderLookbookStrip(document.getElementById('lookbook-strip'));
+  const carousel = mountManifestoCarousel({
+    imgEl: document.getElementById('carousel-img'),
+    codeEl: document.getElementById('carousel-code'),
+    titleEl: document.getElementById('carousel-title'),
+    captionEl: document.getElementById('carousel-caption'),
+    dotsEl: document.getElementById('carousel-dots'),
+    prevBtn: document.getElementById('carousel-prev'),
+    nextBtn: document.getElementById('carousel-next'),
+    slides: MANIFESTO_SLIDES,
+  });
+
+  mountNewsletterForm({
+    form: document.getElementById('footer-newsletter-form'),
+    input: document.getElementById('footer-newsletter-input'),
+    feedback: document.getElementById('footer-newsletter-feedback'),
+  });
+
+  let lenis = null;
+  const scrollToSection = (selector) => {
+    const target = document.querySelector(selector);
+    if (!target) return;
+    if (lenis) {
+      lenis.scrollTo(target);
+    } else {
+      target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+  };
+
+  document.getElementById('saved-toggle')?.addEventListener('click', () => {
+    activeFilter = 'saved';
+    renderCatalogGrid();
+    scrollToSection('#act-drop');
+  });
+
+  renderEditorialSplits(
+    document.getElementById('editorial-split-grid'),
+    EDITORIAL_SPLITS,
+    (filterTarget) => {
+      activeFilter = filterTarget;
+      renderCatalogGrid();
+      scrollToSection('#act-drop');
+    }
+  );
 
   const specTabs = Array.from(document.querySelectorAll('#spec-tabs .spec-tab'));
   const hotspotPins = Array.from(document.querySelectorAll('#hotspot-layer .hotspot-pin'));
@@ -131,14 +279,17 @@ export function initApp() {
   const canvas = document.getElementById('webgl');
   const posterFallback = document.querySelector('.poster-fallback');
 
+  const cleanupUiOnly = () => {
+    ticker.destroy();
+    carousel.destroy();
+    fitVerify.destroy();
+    vault.destroy();
+  };
+
   if (!canvas || !hasWebGL()) {
     document.body.classList.add('no-webgl');
     dismissPreloader();
-    return {
-      destroy: () => {
-        vault.destroy();
-      },
-    };
+    return { destroy: cleanupUiOnly };
   }
 
   let sceneApi = null;
@@ -152,11 +303,7 @@ export function initApp() {
     sceneApi?.dispose();
     document.body.classList.add('no-webgl');
     dismissPreloader();
-    return {
-      destroy: () => {
-        vault.destroy();
-      },
-    };
+    return { destroy: cleanupUiOnly };
   }
 
   const hotspotLayer = document.getElementById('hotspot-layer');
@@ -174,16 +321,6 @@ export function initApp() {
       link.classList.toggle('is-active', link.dataset.nav === nextAct);
     }
   }
-
-  const scrollToSection = (selector) => {
-    const target = document.querySelector(selector);
-    if (!target) return;
-    if (lenis) {
-      lenis.scrollTo(target);
-    } else {
-      target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-    }
-  };
 
   const interactions = createInteractions({
     camera: sceneApi.camera,
@@ -211,7 +348,6 @@ export function initApp() {
     onActChange: handleActChange,
   });
 
-  let lenis = null;
   let tickerCallback = null;
   if (!reducedMotion) {
     gsap.registerPlugin(ScrollTrigger);
@@ -328,7 +464,7 @@ export function initApp() {
     interactions.destroy();
     artifact.dispose();
     sceneApi.dispose();
-    vault.destroy();
+    cleanupUiOnly();
   };
 
   window.addEventListener('pagehide', destroy, { once: true });

@@ -2,7 +2,21 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { createCartStore, mountCartDrawer } from '../src/ui/cartDrawer.js';
 import { mountCatalog } from '../src/ui/catalog.js';
 import { mountVault, formatCountdown, validateVaultInput } from '../src/ui/vault.js';
-import { CAPSULE_PRODUCTS, BAG_STORAGE_KEY, VAULT_STORAGE_KEY } from '../src/data/products.js';
+import { createWishlistStore } from '../src/ui/wishlist.js';
+import { mountFitVerifyModal } from '../src/ui/fitVerify.js';
+import {
+  mountAnnouncementBar,
+  mountManifestoCarousel,
+  mountNewsletterForm,
+} from '../src/ui/showcase.js';
+import {
+  CAPSULE_PRODUCTS,
+  BAG_STORAGE_KEY,
+  VAULT_STORAGE_KEY,
+  WISHLIST_STORAGE_KEY,
+  DISPATCH_MESSAGES,
+  MANIFESTO_SLIDES,
+} from '../src/data/products.js';
 
 function createMemoryStorage(initial = {}) {
   const map = new Map(Object.entries(initial));
@@ -172,20 +186,171 @@ describe('Cart store & Drawer (Review Focus #1 & #5)', () => {
 });
 
 describe('Catalog UI', () => {
-  it('renders 4 products and emits selected size on ADD TO BAG', () => {
+  it('renders 4 products, emits selected size on ADD TO BAG, supports quick-add + and wishlist save', () => {
     document.body.innerHTML = `<div id="catalog-grid"></div>`;
     const grid = document.getElementById('catalog-grid');
     const onAdd = vi.fn();
+    const onSaveToggle = vi.fn();
 
-    mountCatalog(grid, CAPSULE_PRODUCTS, onAdd);
+    mountCatalog(grid, CAPSULE_PRODUCTS, onAdd, { onSaveToggle, savedIds: ['rs04-shell'] });
     const cards = grid.querySelectorAll('.product-card');
     expect(cards).toHaveLength(4);
 
     const xlBtn = cards[0].querySelector('[data-size="XL"]');
     xlBtn.click();
     cards[0].querySelector('.add-bag-btn').click();
-
     expect(onAdd).toHaveBeenCalledWith('rs04-hoodie', 'XL');
+
+    cards[1].querySelector('.quick-add-btn').click();
+    expect(onAdd).toHaveBeenCalledWith('rs04-shell', 'L');
+
+    const saveBtn = cards[0].querySelector('.save-item-btn');
+    expect(cards[1].querySelector('.save-item-btn').getAttribute('aria-pressed')).toBe('true');
+    saveBtn.click();
+    expect(onSaveToggle).toHaveBeenCalledWith('rs04-hoodie');
+  });
+});
+
+describe('Wishlist, Showcase Carousel, Ticker & Fit/Serial Verifier', () => {
+  it('recovers from corrupted wishlist storage and toggles saved capsule IDs', () => {
+    const broken = createMemoryStorage({ [WISHLIST_STORAGE_KEY]: '{bad-json' });
+    expect(createWishlistStore(broken).getIds()).toEqual([]);
+
+    const mixed = createMemoryStorage({
+      [WISHLIST_STORAGE_KEY]: JSON.stringify(['unknown-id', 'rs04-hoodie', 'rs04-hoodie']),
+    });
+    const wishlist = createWishlistStore(mixed);
+    expect(wishlist.getIds()).toEqual(['rs04-hoodie']);
+    expect(wishlist.getCount()).toBe(1);
+
+    wishlist.toggle('rs04-tee');
+    expect(wishlist.has('rs04-tee')).toBe(true);
+    expect(wishlist.getCount()).toBe(2);
+
+    wishlist.toggle('rs04-hoodie');
+    expect(wishlist.getIds()).toEqual(['rs04-tee']);
+  });
+
+  it('cycles announcement ticker, manifesto slides, and validates newsletter signup', () => {
+    document.body.innerHTML = `
+      <div id="ticker-text"></div>
+      <button id="ticker-prev"></button>
+      <button id="ticker-next"></button>
+      <div id="slide-stage">
+        <img id="slide-img" />
+        <span id="slide-code"></span>
+        <h3 id="slide-title"></h3>
+        <p id="slide-caption"></p>
+        <div id="slide-dots"></div>
+        <button id="slide-prev"></button>
+        <button id="slide-next"></button>
+      </div>
+      <form id="nl-form">
+        <input id="nl-input" />
+        <button type="submit">JOIN</button>
+      </form>
+      <p id="nl-msg"></p>
+    `;
+
+    const ticker = mountAnnouncementBar({
+      textEl: document.getElementById('ticker-text'),
+      prevBtn: document.getElementById('ticker-prev'),
+      nextBtn: document.getElementById('ticker-next'),
+      messages: DISPATCH_MESSAGES,
+    });
+    expect(document.getElementById('ticker-text').textContent).toBe(DISPATCH_MESSAGES[0]);
+    document.getElementById('ticker-next').click();
+    expect(document.getElementById('ticker-text').textContent).toBe(DISPATCH_MESSAGES[1]);
+    ticker.destroy();
+
+    const carousel = mountManifestoCarousel({
+      imgEl: document.getElementById('slide-img'),
+      codeEl: document.getElementById('slide-code'),
+      titleEl: document.getElementById('slide-title'),
+      captionEl: document.getElementById('slide-caption'),
+      dotsEl: document.getElementById('slide-dots'),
+      prevBtn: document.getElementById('slide-prev'),
+      nextBtn: document.getElementById('slide-next'),
+      slides: MANIFESTO_SLIDES,
+    });
+    expect(document.getElementById('slide-title').textContent).toBe(MANIFESTO_SLIDES[0].title);
+    document.getElementById('slide-next').click();
+    expect(document.getElementById('slide-title').textContent).toBe(MANIFESTO_SLIDES[1].title);
+    carousel.destroy();
+
+    mountNewsletterForm({
+      form: document.getElementById('nl-form'),
+      input: document.getElementById('nl-input'),
+      feedback: document.getElementById('nl-msg'),
+    });
+    document.getElementById('nl-input').value = 'bad';
+    document.getElementById('nl-form').dispatchEvent(new Event('submit', { cancelable: true }));
+    expect(document.getElementById('nl-msg').textContent).toMatch(/VALID EMAIL/);
+
+    document.getElementById('nl-input').value = 'collector@rawstate.io';
+    document.getElementById('nl-form').dispatchEvent(new Event('submit', { cancelable: true }));
+    expect(document.getElementById('nl-msg').textContent).toMatch(/SUBSCRIBED/);
+  });
+
+  it('switches Fit Matrix units and verifies RS-04 serial numbers inside Utility Modal', () => {
+    document.body.innerHTML = `
+      <button id="open-fit"></button>
+      <button id="open-verify"></button>
+      <div id="fit-verify-modal" aria-hidden="true">
+        <div id="fv-backdrop"></div>
+        <div class="modal-panel">
+          <button id="fv-close"></button>
+          <button class="fv-tab" data-fv-tab="fit"></button>
+          <button class="fv-tab" data-fv-tab="verify"></button>
+          <div id="fv-panel-fit">
+            <button id="unit-cm"></button>
+            <button id="unit-in"></button>
+            <div id="fit-table-body"></div>
+          </div>
+          <div id="fv-panel-verify" hidden>
+            <form id="serial-form">
+              <input id="serial-input" />
+              <button type="submit">CHECK</button>
+            </form>
+            <div id="serial-result"></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const modal = mountFitVerifyModal({
+      modal: document.getElementById('fit-verify-modal'),
+      backdrop: document.getElementById('fv-backdrop'),
+      closeBtn: document.getElementById('fv-close'),
+      fitTriggers: [document.getElementById('open-fit')],
+      verifyTriggers: [document.getElementById('open-verify')],
+      tabs: Array.from(document.querySelectorAll('.fv-tab')),
+      fitPanel: document.getElementById('fv-panel-fit'),
+      verifyPanel: document.getElementById('fv-panel-verify'),
+      unitCmBtn: document.getElementById('unit-cm'),
+      unitInBtn: document.getElementById('unit-in'),
+      fitTableBody: document.getElementById('fit-table-body'),
+      serialForm: document.getElementById('serial-form'),
+      serialInput: document.getElementById('serial-input'),
+      serialResult: document.getElementById('serial-result'),
+    });
+
+    document.getElementById('open-fit').click();
+    expect(document.getElementById('fit-table-body').textContent).toMatch(/cm/i);
+    document.getElementById('unit-in').click();
+    expect(document.getElementById('fit-table-body').textContent).toMatch(/in/i);
+
+    document.getElementById('open-verify').click();
+    expect(document.getElementById('fv-panel-verify').hidden).toBe(false);
+    document.getElementById('serial-input').value = 'RS04-042';
+    document.getElementById('serial-form').dispatchEvent(new Event('submit', { cancelable: true }));
+    expect(document.getElementById('serial-result').textContent).toMatch(/AUTHENTICATED/);
+
+    document.getElementById('serial-input').value = 'BAD';
+    document.getElementById('serial-form').dispatchEvent(new Event('submit', { cancelable: true }));
+    expect(document.getElementById('serial-result').textContent).toMatch(/INVALID SERIAL/);
+
+    modal.destroy();
   });
 });
 

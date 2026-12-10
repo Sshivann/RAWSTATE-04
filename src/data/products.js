@@ -2,11 +2,29 @@ export const VAULT_CODE = 'RAW04';
 export const SHIPPING_THRESHOLD = 300;
 export const BAG_STORAGE_KEY = 'rawstate_04_bag_v1';
 export const VAULT_STORAGE_KEY = 'rawstate_04_vault_v1';
+export const WISHLIST_STORAGE_KEY = 'rawstate_04_wishlist_v1';
+export const NEWSLETTER_STORAGE_KEY = 'rawstate_04_newsletter_v1';
+
+const CURRENCY_CONFIG = {
+  USD: { symbol: '$', rate: 1 },
+  EUR: { symbol: '€', rate: 0.92 },
+  JPY: { symbol: '¥', rate: 152 },
+};
+
+/**
+ * Format a USD base price into USD, EUR, or JPY for region switching.
+ */
+export function formatPrice(usdAmount, currency = 'USD') {
+  const cfg = CURRENCY_CONFIG[currency] || CURRENCY_CONFIG.USD;
+  const converted = Math.round((Number(usdAmount) || 0) * cfg.rate);
+  return `${cfg.symbol}${converted.toLocaleString('en-US')}`;
+}
 
 export const CAPSULE_PRODUCTS = [
   {
     id: 'rs04-hoodie',
     sku: 'RS-04-HD',
+    category: 'fleece',
     title: 'RS-04 HEAVY BOX HOODIE',
     price: 240,
     specs: '580GSM DOUBLE-JERSEY · CNC CORD LOCKS',
@@ -15,10 +33,17 @@ export const CAPSULE_PRODUCTS = [
     image: '/images/hoodie-01.png',
     sizes: ['S', 'M', 'L', 'XL'],
     colorway: 'OBSIDIAN WASH',
+    fitSpecs: {
+      silhouette: 'BOXY DROP SHOULDER',
+      chestOrWaist: '132 CM / 52.0 IN (SIZE L)',
+      length: '69 CM / 27.2 IN',
+      hardware: 'ANODIZED TITANIUM TIPS',
+    },
   },
   {
     id: 'rs04-shell',
     sku: 'RS-04-SH',
+    category: 'outerwear',
     title: 'RS-04 TACTICAL SHELL JACKET',
     price: 420,
     specs: '3L RIPSTOP MEMBRANE · AQUAGUARD ZIPS',
@@ -27,10 +52,17 @@ export const CAPSULE_PRODUCTS = [
     image: '/images/shell-02.png',
     sizes: ['S', 'M', 'L', 'XL'],
     colorway: 'MATTE STORM',
+    fitSpecs: {
+      silhouette: 'ARTICULATED TECH LAYER',
+      chestOrWaist: '128 CM / 50.4 IN (SIZE L)',
+      length: '74 CM / 29.1 IN',
+      hardware: 'YKK AQUAGUARD + VERMILION TABS',
+    },
   },
   {
     id: 'rs04-tee',
     sku: 'RS-04-TE',
+    category: 'fleece',
     title: 'RS-04 CHROME DISTRESSED TEE',
     price: 115,
     specs: '320GSM FADED JERSEY · PUFF SCHEMATIC',
@@ -39,10 +71,17 @@ export const CAPSULE_PRODUCTS = [
     image: '/images/tee-03.png',
     sizes: ['S', 'M', 'L', 'XL'],
     colorway: 'CHARCOAL FADED',
+    fitSpecs: {
+      silhouette: 'CROPPED BOXY FIT',
+      chestOrWaist: '126 CM / 49.6 IN (SIZE L)',
+      length: '71 CM / 28.0 IN',
+      hardware: 'HIGH-DENSITY CHROME RELIEF',
+    },
   },
   {
     id: 'rs04-cargo',
     sku: 'RS-04-CG',
+    category: 'outerwear',
     title: 'RS-04 KINETIC CARGO PANT',
     price: 310,
     specs: 'BALLISTIC NYLON · FIDLOCK V-BUCKLE',
@@ -51,6 +90,12 @@ export const CAPSULE_PRODUCTS = [
     image: '/images/cargo-04.png',
     sizes: ['S', 'M', 'L', 'XL'],
     colorway: 'CARBON BLACK',
+    fitSpecs: {
+      silhouette: 'WIDE ARTICULATED DRAPE',
+      chestOrWaist: '86 CM WAIST / 33.8 IN (SIZE L)',
+      length: '108 CM OUTSEAM',
+      hardware: 'MAGNETIC FIDLOCK V-BUCKLE',
+    },
   },
 ];
 
@@ -152,3 +197,111 @@ export const LOOKBOOK_FRAMES = [
     alt: 'Dark studio macro editorial shot of RAWSTATE 04 heavyweight garment weave and metal hardware',
   },
 ];
+
+export const DISPATCH_MESSAGES = [
+  'FREE EXPRESS DISPATCH OVER $300 // CAPSULE DROP 04 LIVE',
+  'ENTER VAULT CODE "RAW04" TO STAMP PRIORITY DISPATCH',
+  'ISSUE 04 HARDWARE: GRADE-5 TITANIUM & 580GSM OBSIDIAN FLEECE',
+];
+
+export const EDITORIAL_SPLITS = [
+  {
+    id: 'split-outerwear',
+    tag: 'SYSTEM // 01',
+    title: '3-LAYER STORM ARCHITECTURE',
+    cta: 'FILTER OUTERWEAR',
+    filterKey: 'outerwear',
+    image: '/images/lookbook-01.png',
+    alt: 'Model wearing RAWSTATE 3-layer storm shell jacket and articulated cargo trousers in concrete courtyard',
+  },
+  {
+    id: 'split-fleece',
+    tag: 'SYSTEM // 02',
+    title: '580GSM FLEECE & CNC HARDWARE',
+    cta: 'FILTER JERSEY + FLEECE',
+    filterKey: 'fleece',
+    image: '/images/lookbook-02.png',
+    alt: 'Macro study of heavyweight charcoal fleece paired with brushed titanium hardware ring and buckle',
+  },
+];
+
+export const MANIFESTO_SLIDES = [
+  {
+    id: 'slide-01',
+    code: 'ARCHIVE // 01 OF 03',
+    title: 'MONOLITH COURTYARD FIELD TEST',
+    caption: 'Abrasion-resistant 3L storm membrane paired with wide-leg ballistic cargo geometry.',
+    image: '/images/lookbook-01.png',
+    alt: 'Nocturnal brutalist concrete courtyard lookbook frame',
+  },
+  {
+    id: 'slide-02',
+    code: 'ARCHIVE // 02 OF 03',
+    title: 'CNC HARDWARE & HEAVY WEAVE STUDY',
+    caption: 'Grade-5 brushed titanium collars bolted with Torx pins directly onto 580GSM cotton.',
+    image: '/images/lookbook-02.png',
+    alt: 'Close-up hardware and cotton fleece fabrication frame',
+  },
+  {
+    id: 'slide-03',
+    code: 'ARCHIVE // 03 OF 03',
+    title: 'TYPE-04 CYBER-CREST CHASSIS',
+    caption: 'Real-time studio AgX optics modeling every custom fastener and optical visor seal.',
+    image: '/images/hero-poster.png',
+    alt: 'RAWSTATE Type-04 cyber-sigil hardware sculpture render',
+  },
+];
+
+export const FIT_PROFILES = [
+  {
+    profile: 'BOXY DROP (HOODIE & TEE)',
+    measurements: {
+      S: { cm: 'Chest 120 · Length 65', in: 'Chest 47.2 · Length 25.6' },
+      M: { cm: 'Chest 126 · Length 67', in: 'Chest 49.6 · Length 26.4' },
+      L: { cm: 'Chest 132 · Length 69', in: 'Chest 52.0 · Length 27.2' },
+      XL: { cm: 'Chest 138 · Length 72', in: 'Chest 54.3 · Length 28.3' },
+    },
+  },
+  {
+    profile: 'SHELL LAYER (OUTERWEAR)',
+    measurements: {
+      S: { cm: 'Chest 116 · Length 70', in: 'Chest 45.7 · Length 27.6' },
+      M: { cm: 'Chest 122 · Length 72', in: 'Chest 48.0 · Length 28.3' },
+      L: { cm: 'Chest 128 · Length 74', in: 'Chest 50.4 · Length 29.1' },
+      XL: { cm: 'Chest 134 · Length 76', in: 'Chest 52.8 · Length 29.9' },
+    },
+  },
+  {
+    profile: 'WIDE ARTICULATED (CARGO)',
+    measurements: {
+      S: { cm: 'Waist 78 · Outseam 104', in: 'Waist 30.7 · Outseam 40.9' },
+      M: { cm: 'Waist 82 · Outseam 106', in: 'Waist 32.3 · Outseam 41.7' },
+      L: { cm: 'Waist 86 · Outseam 108', in: 'Waist 33.8 · Outseam 42.5' },
+      XL: { cm: 'Waist 92 · Outseam 110', in: 'Waist 36.2 · Outseam 43.3' },
+    },
+  },
+];
+
+const SERIAL_PATTERN = /^RS04-(\d{3,4})$/i;
+
+/**
+ * Validate a RAWSTATE Issue 04 garment serial tag (e.g. RS04-042).
+ */
+export function verifySerialCode(rawCode) {
+  if (typeof rawCode !== 'string') return null;
+  const trimmed = rawCode.trim().toUpperCase();
+  const match = trimmed.match(SERIAL_PATTERN);
+  if (!match) return null;
+
+  const num = parseInt(match[1], 10);
+  if (!Number.isFinite(num) || num <= 0) return null;
+  const product = CAPSULE_PRODUCTS[num % CAPSULE_PRODUCTS.length];
+
+  return {
+    serial: trimmed,
+    status: 'AUTHENTICATED',
+    garment: product.title,
+    batch: `BATCH // 04-${String((num % 9) + 1).padStart(2, '0')}`,
+    nfc: 'ENCRYPTED HARDWARE TAG VERIFIED',
+  };
+}

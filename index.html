@@ -59,6 +59,18 @@
       </button>
     </div>
 
+    <div id="announcement-bar" class="announcement-bar ui-interactive">
+      <button type="button" id="ticker-prev" class="ticker-arrow" aria-label="Previous dispatch">
+        ‹
+      </button>
+      <span id="announcement-text" class="announcement-text">
+        FREE EXPRESS DISPATCH OVER $300 // CAPSULE DROP 04 LIVE
+      </span>
+      <button type="button" id="ticker-next" class="ticker-arrow" aria-label="Next dispatch">
+        ›
+      </button>
+    </div>
+
     <header class="top-bar ui-interactive">
       <div class="top-bar-left">
         <a href="#act-hero" class="brand-mark">
@@ -75,7 +87,10 @@
               stroke="currentColor"
               stroke-width="1.5"
             />
-            <path d="M16 8L18.5 15.5L24 16L18.5 17.5L16 24L13.5 17.5L8 16L13.5 15.5L16 8Z" fill="#ff5a36" />
+            <path
+              d="M16 8L18.5 15.5L24 16L18.5 17.5L16 24L13.5 17.5L8 16L13.5 15.5L16 8Z"
+              fill="#ff5a36"
+            />
           </svg>
           <span>RAWSTATE <span class="brand-num">// 04</span></span>
         </a>
@@ -95,6 +110,9 @@
           <span class="countdown-label">ENDS</span>
           <span id="drop-countdown">72:00:00:00</span>
         </div>
+        <button type="button" id="saved-toggle" class="ghost-btn" aria-label="View saved pieces">
+          SAVED (<span id="saved-count">0</span>)
+        </button>
         <button type="button" id="nav-vault-btn" class="ghost-btn">VAULT</button>
         <button type="button" id="bag-toggle" class="solid-btn">
           BAG (<span id="bag-count">0</span>)
@@ -197,21 +215,38 @@
         </div>
       </section>
 
-      <section id="act-drop" class="act act-drop">
+      <section id="act-drop" class="act act-drop gallery-light">
         <div class="section-header ui-interactive">
           <div>
             <p class="eyebrow">04 // CAPSULE DROP 04</p>
             <h2 class="section-title">LIMITED <em class="serif-italic">issue</em> ARCHIVE.</h2>
           </div>
-          <p class="shipping-note">COMPLIMENTARY EXPRESS DISPATCH ON ORDERS $300+</p>
+          <div class="store-utility-row">
+            <div class="filter-bar" role="group" aria-label="Filter capsule pieces">
+              <button type="button" class="filter-chip is-active" data-filter="all">ALL (4)</button>
+              <button type="button" class="filter-chip" data-filter="outerwear">OUTERWEAR</button>
+              <button type="button" class="filter-chip" data-filter="fleece">JERSEY + FLEECE</button>
+              <button type="button" class="filter-chip" data-filter="saved">SAVED</button>
+            </div>
+            <div class="utility-links">
+              <button type="button" id="drop-fit-btn" class="text-action-btn">FIT MATRIX</button>
+              <button type="button" id="drop-verify-btn" class="text-action-btn">
+                VERIFY SERIAL
+              </button>
+            </div>
+          </div>
         </div>
         <div id="catalog-grid" class="catalog-grid"></div>
+      </section>
+
+      <section id="act-editorial" class="act-editorial" aria-label="Editorial systems">
+        <div id="editorial-split-grid" class="editorial-split-grid"></div>
       </section>
 
       <section id="act-vault" class="act act-vault">
         <div class="vault-banner ui-interactive">
           <div>
-            <p class="eyebrow">05 // VAULT 04 + LOOKBOOK</p>
+            <p class="eyebrow">05 // VAULT 04 + ARCHIVE MANIFESTO</p>
             <h2 class="section-title">
               PRIORITY <em class="serif-italic">dispatch</em> ACCESS.
             </h2>
@@ -223,11 +258,81 @@
           <button type="button" id="footer-vault-btn" class="primary-cta">ENTER VAULT 04</button>
         </div>
 
-        <div id="lookbook-strip" class="lookbook-strip"></div>
+        <div id="manifesto-carousel" class="manifesto-carousel ui-interactive">
+          <div class="carousel-stage">
+            <img id="carousel-img" src="/images/lookbook-01.png" alt="RAWSTATE Archive Slide" />
+            <div class="carousel-scrim">
+              <span id="carousel-code" class="carousel-code">ARCHIVE // 01 OF 03</span>
+              <h3 id="carousel-title" class="carousel-title">MONOLITH COURTYARD FIELD TEST</h3>
+              <p id="carousel-caption" class="carousel-caption">
+                Abrasion-resistant 3L storm membrane paired with wide-leg ballistic cargo geometry.
+              </p>
+            </div>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" id="carousel-prev" class="carousel-arrow" aria-label="Previous slide">
+              ← PREV
+            </button>
+            <div id="carousel-dots" class="carousel-dots" role="tablist" aria-label="Slides"></div>
+            <button type="button" id="carousel-next" class="carousel-arrow" aria-label="Next slide">
+              NEXT →
+            </button>
+          </div>
+        </div>
 
-        <footer class="site-footer ui-interactive">
-          <span>RAWSTATE // 04 — CONCRETE &amp; CHROME ARCHITECTURE</span>
-          <span>DEMO DROP EXPERIENCE · ALL SPECIFICATIONS SUBJECT TO ISSUE 04</span>
+        <footer class="site-footer-grid ui-interactive">
+          <div class="footer-col footer-newsletter">
+            <div class="footer-brand">RAWSTATE // 04</div>
+            <p class="footer-copy">
+              Register for encrypted Issue 05 capsule coordinates and private vault keys.
+            </p>
+            <form id="footer-newsletter-form" class="newsletter-form" novalidate>
+              <input
+                id="footer-newsletter-input"
+                type="email"
+                placeholder="EMAIL FOR DROP 05 DISPATCH"
+                autocomplete="email"
+              />
+              <button type="submit" class="ghost-btn">SUBSCRIBE</button>
+            </form>
+            <p id="footer-newsletter-feedback" class="newsletter-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="footer-col">
+            <h4>SYSTEM</h4>
+            <a href="#act-hero">01 TYPE-04 HERO</a>
+            <a href="#act-deconstruct">02 HARDWARE SPECS</a>
+            <a href="#act-lab">03 MATERIAL LAB</a>
+            <a href="#act-drop">04 CAPSULE ARCHIVE</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>CLIENT CARE</h4>
+            <button type="button" id="footer-fit-btn" class="footer-link-btn">FIT ARCHITECTURE</button>
+            <a href="#act-drop">EXPRESS DISPATCH ($300+)</a>
+            <a href="#act-vault">ISSUE 04 CARE PROTOCOL</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>AUTHENTICITY</h4>
+            <button type="button" id="footer-verify-btn" class="footer-link-btn">
+              VERIFY RS-04 SERIAL
+            </button>
+            <button type="button" id="footer-vault-link" class="footer-link-btn">
+              VAULT 04 PRIORITY
+            </button>
+          </div>
+
+          <div class="footer-col">
+            <h4>REGION / CURRENCY</h4>
+            <label for="currency-select" class="sr-only">Select display currency</label>
+            <select id="currency-select" class="currency-select">
+              <option value="USD" selected>GLOBAL · USD ($)</option>
+              <option value="EUR">EUROPE · EUR (€)</option>
+              <option value="JPY">TOKYO · JPY (¥)</option>
+            </select>
+            <span class="footer-meta-note">CONCRETE &amp; CHROME 2026</span>
+          </div>
         </footer>
       </section>
     </main>
@@ -293,6 +398,68 @@
           <button type="submit" class="primary-cta">UNLOCK ACCESS</button>
         </form>
         <p id="vault-feedback" class="vault-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div
+      id="fit-verify-modal"
+      class="modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-labelledby="fv-title"
+    >
+      <div id="fv-backdrop" class="modal-backdrop"></div>
+      <div class="modal-panel modal-panel-wide">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">RAWSTATE // CLIENT DOSSIER</p>
+            <h2 id="fv-title">FIT MATRIX &amp; SERIAL CHECK</h2>
+          </div>
+          <button type="button" id="fv-close" class="icon-close" aria-label="Close dossier">
+            ✕
+          </button>
+        </div>
+
+        <div class="fv-tabs" role="tablist">
+          <button type="button" class="fv-tab is-active" data-fv-tab="fit">FIT ARCHITECTURE</button>
+          <button type="button" class="fv-tab" data-fv-tab="verify">VERIFY RS-04 SERIAL</button>
+        </div>
+
+        <div id="fv-panel-fit" class="fv-panel">
+          <div class="fv-unit-bar">
+            <span>DROP 04 OVERSIZED &amp; ARTICULATED CUTS</span>
+            <div class="unit-toggle">
+              <button type="button" id="unit-cm" class="unit-btn is-active">CM</button>
+              <button type="button" id="unit-in" class="unit-btn">IN</button>
+            </div>
+          </div>
+          <div id="fit-table-body" class="fit-table-body"></div>
+        </div>
+
+        <div id="fv-panel-verify" class="fv-panel" hidden>
+          <p class="modal-desc">
+            Verify the laser-etched garment serial tag on any Issue 04 piece (e.g.
+            <strong>RS04-042</strong> or <strong>RS04-881</strong>).
+          </p>
+          <div class="sample-chips">
+            <button type="button" class="sample-chip" data-serial-sample="RS04-042">
+              TRY RS04-042
+            </button>
+            <button type="button" class="sample-chip" data-serial-sample="RS04-881">
+              TRY RS04-881
+            </button>
+          </div>
+          <form id="serial-form" class="vault-form" novalidate>
+            <input
+              id="serial-input"
+              type="text"
+              placeholder="ENTER SERIAL (E.G. RS04-042)"
+              autocomplete="off"
+            />
+            <button type="submit" class="primary-cta">VERIFY AUTHENTICITY</button>
+          </form>
+          <div id="serial-result" class="serial-result" aria-live="polite"></div>
+        </div>
       </div>
     </div>
 
