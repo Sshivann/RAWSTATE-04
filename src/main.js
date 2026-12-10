@@ -56,6 +56,9 @@ function dismissPreloader() {
  */
 export function initApp() {
   const reducedMotion = isReducedMotion();
+  if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('poster')) {
+    document.body.classList.add('poster-capture');
+  }
 
   const vault = mountVault({
     countdownEl: document.getElementById('drop-countdown'),
@@ -246,8 +249,10 @@ export function initApp() {
       anchor.getWorldPosition(projVec);
       projVec.project(sceneApi.camera);
       if (projVec.z > 1) continue;
-      const x = (projVec.x * 0.5 + 0.5) * w;
-      const y = (-projVec.y * 0.5 + 0.5) * h;
+      const rawX = (projVec.x * 0.5 + 0.5) * w;
+      const rawY = (-projVec.y * 0.5 + 0.5) * h;
+      const x = Math.max(16, Math.min(w - 112, rawX));
+      const y = Math.max(72, Math.min(h - 48, rawY));
       pinEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
     }
   }

@@ -137,11 +137,11 @@ export function createArtifact() {
   corePlate.userData.hotspotId = 'core';
 
   // Inner tension fin attached to corePlate for visual depth.
-  const finGeo = new THREE.BoxGeometry(0.14, 0.72, 0.34);
+  const finGeo = new THREE.BoxGeometry(0.13, 0.68, 0.38);
   const finMat = new THREE.MeshStandardMaterial({
     color: defaultPreset.accentHex,
-    metalness: 0.68,
-    roughness: 0.26,
+    metalness: 0.78,
+    roughness: 0.18,
   });
   const innerFin = new THREE.Mesh(finGeo, finMat);
   innerFin.name = 'innerFin';

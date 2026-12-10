@@ -23,11 +23,11 @@ export function createScrollTimeline({
     registered = true;
   }
   const isPortrait = camera.aspect < 1;
-  const heroX = isPortrait ? 0 : 0.74;
-  const heroY = isPortrait ? 0.34 : 0.04;
+  const heroX = isPortrait ? 0 : 1.06;
+  const heroY = isPortrait ? 0.36 : 0.04;
 
   artifactGroup.position.set(heroX, heroY, 0);
-  artifactGroup.rotation.set(0.08, -0.22, 0);
+  artifactGroup.rotation.set(0.14, -0.34, 0.04);
   camera.position.set(0, 0, baseCameraZ);
 
   if (shadowPlane) {
@@ -87,7 +87,7 @@ export function createScrollTimeline({
 
   // Act 01 -> Act 02: Shift right, push camera in, explode sub-assemblies.
   const act2X = isPortrait ? 0 : 1.05;
-  const act2Y = isPortrait ? 0.24 : 0;
+  const act2Y = isPortrait ? 0.56 : 0;
 
   tl.to(artifactGroup.position, { x: act2X, y: act2Y, z: 0 }, 0)
     .to(artifactGroup.rotation, { x: -0.14, y: Math.PI * 0.42, z: 0.08 }, 0)
