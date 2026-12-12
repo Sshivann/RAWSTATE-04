@@ -120,10 +120,15 @@ export function createScene(canvas) {
   keyLight.castShadow = false;
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight('#7c6b94', 0.75);
+  const rimLight = new THREE.DirectionalLight('#7c6b94', 0.85);
   rimLight.position.set(-4, 2, -4);
   rimLight.castShadow = false;
   scene.add(rimLight);
+
+  const crimsonRim = new THREE.DirectionalLight('#a81026', 1.2);
+  crimsonRim.position.set(2.5, -4, 1.5);
+  crimsonRim.castShadow = false;
+  scene.add(crimsonRim);
 
   const shadowTex = createBlobShadowTexture();
   const shadowGeo = new THREE.PlaneGeometry(4.4, 4.4);
