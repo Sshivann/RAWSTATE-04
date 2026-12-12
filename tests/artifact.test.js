@@ -1,7 +1,11 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 import * as THREE from 'three';
 import { createArtifact } from '../src/scene/createArtifact.js';
 import { USE_EXTERNAL_GLB } from '../src/scene/loadCustomModel.js';
+
+beforeAll(() => {
+  HTMLCanvasElement.prototype.getContext = () => null;
+});
 
 describe('TYPE-04 3D Artifact & GLB Hook', () => {
   it('builds rig -> artifactGroup -> 4 parts and 3 anchors', () => {
@@ -31,11 +35,16 @@ describe('TYPE-04 3D Artifact & GLB Hook', () => {
     expect(triangles).toBeGreaterThan(1500);
     expect(triangles).toBeLessThan(80000);
 
-    const innerMesh = artifact.parts.corePlate.children.find((c) => c.isMesh);
+    const innerMesh = artifact.parts.corePlate.children.find((c) => c.name === 'innerSigil');
     expect(innerMesh).toBeInstanceOf(THREE.Mesh);
     expect(innerMesh.name).toBe('innerSigil');
     expect(innerMesh.geometry.attributes.position.count).toBeGreaterThan(60);
     expect(artifact.parts.corePlate.geometry.attributes.position.count).toBeGreaterThan(200);
+
+    const sprayLayer = artifact.parts.corePlate.children.find((c) => c.name === 'graffitiSpray');
+    expect(sprayLayer).toBeInstanceOf(THREE.Mesh);
+    expect(sprayLayer.material.map).toBeInstanceOf(THREE.Texture);
+    expect(sprayLayer.material.map.colorSpace).toBe(THREE.SRGBColorSpace);
     artifact.dispose();
   });
 

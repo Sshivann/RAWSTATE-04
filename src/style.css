@@ -267,25 +267,20 @@ button {
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 14px;
-  letter-spacing: 0.08em;
+  color: var(--ink-primary);
   white-space: nowrap;
 }
 
-.brand-sigil {
-  flex-shrink: 0;
-  transition: transform 0.35s ease;
+.brand-graffiti {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  transition: transform 0.28s ease, filter 0.28s ease;
 }
 
-.brand-mark:hover .brand-sigil {
-  transform: rotate(90deg);
-}
-
-.brand-num {
-  color: var(--accent);
+.brand-mark:hover .brand-graffiti {
+  transform: skewX(-4deg) scale(1.03);
+  filter: drop-shadow(0 0 8px rgba(255, 90, 54, 0.35));
 }
 
 .status-pill {
@@ -1591,8 +1586,11 @@ button {
     padding: 10px 14px;
   }
   .brand-mark {
-    font-size: 12px;
-    gap: 6px;
+    max-width: 158px;
+  }
+  .brand-mark .brand-graffiti {
+    width: 148px;
+    height: 29px;
   }
   .ghost-btn,
   .solid-btn {

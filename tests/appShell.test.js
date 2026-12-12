@@ -59,7 +59,9 @@ describe('5-Act App Shell & Fallback Bootstrap', () => {
 
     expect(document.getElementById('act-drop').classList.contains('gallery-light')).toBe(true);
 
-    expect(document.querySelector('.brand-mark svg')).toBeTruthy();
+    expect(document.querySelector('.brand-mark svg.brand-graffiti')).toBeTruthy();
+    expect(document.querySelectorAll('.brand-mark svg.brand-graffiti path').length).toBeGreaterThanOrEqual(6);
+    expect(document.querySelector('.footer-brand svg.brand-graffiti')).toBeTruthy();
     expect(document.getElementById('hotspot-layer').getAttribute('aria-hidden')).toBe('true');
     const css = fs.readFileSync(path.resolve(process.cwd(), 'src/style.css'), 'utf-8');
     expect(css).toMatch(/#hotspot-layer\s*\{[^}]*visibility:\s*hidden/s);

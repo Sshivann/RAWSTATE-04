@@ -14,19 +14,16 @@ function countGeometryTriangles(geometry) {
 }
 
 /**
- * Create a sculpted winged cyber-crest core monolith with a beveled diamond portal.
+ * Shared winged crest 2D shape used by both the 3D core monolith and its front graffiti coat.
  */
-function createCoreGeometry() {
+function createCoreShape() {
   const outer = new THREE.Shape();
   outer.moveTo(0, 1.06);
-  // Swept concave upper razor wing
   outer.bezierCurveTo(0.14, 0.62, 0.5, 0.5, 0.94, 0.42);
   outer.quadraticCurveTo(0.6, 0.2, 0.5, 0.05);
-  // Sharp lower chevron blade
   outer.lineTo(0.74, -0.2);
   outer.quadraticCurveTo(0.4, -0.22, 0.28, -0.38);
   outer.quadraticCurveTo(0.13, -0.74, 0, -1.06);
-  // Symmetrical left razor wings
   outer.quadraticCurveTo(-0.13, -0.74, -0.28, -0.38);
   outer.quadraticCurveTo(-0.4, -0.22, -0.74, -0.2);
   outer.lineTo(-0.5, 0.05);
@@ -34,7 +31,6 @@ function createCoreGeometry() {
   outer.bezierCurveTo(-0.5, 0.5, -0.14, 0.62, 0, 1.06);
   outer.closePath();
 
-  // Wide central diamond void leaving crisp negative space around innerSigil.
   const hole = new THREE.Path();
   hole.moveTo(0, 0.56);
   hole.lineTo(-0.34, 0.02);
@@ -43,7 +39,14 @@ function createCoreGeometry() {
   hole.closePath();
   outer.holes.push(hole);
 
-  const geo = new THREE.ExtrudeGeometry(outer, {
+  return outer;
+}
+
+/**
+ * Create the extruded beveled winged crest core geometry.
+ */
+function createCoreGeometry() {
+  const geo = new THREE.ExtrudeGeometry(createCoreShape(), {
     depth: 0.11,
     bevelEnabled: true,
     bevelThickness: 0.055,
@@ -56,25 +59,159 @@ function createCoreGeometry() {
 }
 
 /**
- * Create a razor-faceted 4-point cyber-star sigil suspended inside the core void.
+ * Create a planar surface overlay matching the exact core silhouette with normalized UVs [0..1].
+ */
+function createGraffitiSurfaceGeometry() {
+  const geo = new THREE.ShapeGeometry(createCoreShape(), 18);
+  const pos = geo.attributes.position;
+  const uv = new Float32Array(pos.count * 2);
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    uv[i * 2] = (x + 0.96) / 1.92;
+    uv[i * 2 + 1] = (y + 1.08) / 2.16;
+  }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  return geo;
+}
+
+/**
+ * Paint a procedural 1024x1024 street graffiti spray-tag texture onto an offscreen canvas.
+ */
+function createGraffitiTexture() {
+  const size = 1024;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  if (ctx) {
+    ctx.clearRect(0, 0, size, size);
+
+    // Spray-paint mist clusters across wings
+    const specks = [
+      [210, 360, '#f4f2ee'],
+      [810, 380, '#ff5a36'],
+      [280, 620, '#ff5a36'],
+      [740, 610, '#f4f2ee'],
+      [512, 160, '#f4f2ee'],
+    ];
+    for (const [cx, cy, color] of specks) {
+      ctx.fillStyle = color;
+      for (let i = 0; i < 42; i++) {
+        const ang = (i * 2.399) % (Math.PI * 2);
+        const dist = ((i * 19) % 72) + 4;
+        const r = ((i % 4) + 1) * 1.4;
+        ctx.globalAlpha = 0.28 + ((i % 5) * 0.11);
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(ang) * dist, cy + Math.sin(ang) * dist, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Wildstyle handstyle diagonal slashes & drips on wings
+    ctx.globalAlpha = 0.92;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Vermilion graffiti slash & arrow wing flare (left wing)
+    ctx.strokeStyle = '#ff5a36';
+    ctx.lineWidth = 18;
+    ctx.beginPath();
+    ctx.moveTo(140, 340);
+    ctx.quadraticCurveTo(280, 310, 345, 375);
+    ctx.lineTo(205, 455);
+    ctx.quadraticCurveTo(300, 480, 365, 535);
+    ctx.stroke();
+
+    // Bone-white handstyle tag strokes & drips (right wing)
+    ctx.strokeStyle = '#f4f2ee';
+    ctx.lineWidth = 16;
+    ctx.beginPath();
+    ctx.moveTo(680, 330);
+    ctx.lineTo(860, 345);
+    ctx.quadraticCurveTo(780, 415, 700, 445);
+    ctx.lineTo(820, 520);
+    ctx.stroke();
+
+    // Paint drips hanging from spray strokes
+    const drips = [
+      [195, 452, 85, '#ff5a36', 8],
+      [295, 495, 110, '#ff5a36', 6],
+      [740, 435, 95, '#f4f2ee', 7],
+      [815, 515, 75, '#f4f2ee', 6],
+    ];
+    for (const [dx, dy, len, color, width] of drips) {
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(dx, dy);
+      ctx.lineTo(dx, dy + len);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(dx, dy + len + 4, width * 0.75, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Stencil 04 & street crown marks top/bottom
+    ctx.save();
+    ctx.translate(512, 230);
+    ctx.rotate(-0.14);
+    ctx.strokeStyle = '#f4f2ee';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(-48, 18);
+    ctx.lineTo(-56, -22);
+    ctx.lineTo(-18, -4);
+    ctx.lineTo(0, -34);
+    ctx.lineTo(18, -4);
+    ctx.lineTo(56, -22);
+    ctx.lineTo(48, 18);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(512, 845);
+    ctx.rotate(-0.1);
+    ctx.fillStyle = '#f4f2ee';
+    ctx.font = '800 54px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('04', 0, 16);
+    ctx.restore();
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+/**
+ * Create a sculpted 3D wildstyle graffiti arrow-crown tag emblem suspended inside the core void.
  */
 function createInnerSigilGeometry() {
   const sigil = new THREE.Shape();
-  sigil.moveTo(0, 0.58);
-  sigil.quadraticCurveTo(0.06, 0.11, 0.34, 0.03);
-  sigil.quadraticCurveTo(0.08, -0.06, 0.14, -0.24);
-  sigil.quadraticCurveTo(0.04, -0.16, 0, -0.62);
-  sigil.quadraticCurveTo(-0.04, -0.16, -0.14, -0.24);
-  sigil.quadraticCurveTo(-0.08, -0.06, -0.34, 0.03);
-  sigil.quadraticCurveTo(-0.06, 0.11, 0, 0.58);
+  // Sleek chiseled wildstyle lightning-arrow slash with crisp waist so the diamond portal stays visible.
+  sigil.moveTo(-0.26, -0.44);
+  sigil.quadraticCurveTo(-0.07, -0.1, -0.09, 0.04);
+  sigil.lineTo(-0.32, 0.16);
+  sigil.quadraticCurveTo(-0.08, 0.24, 0.02, 0.56);
+  sigil.lineTo(0.08, 0.26);
+  sigil.lineTo(0.32, 0.36);
+  sigil.quadraticCurveTo(0.14, 0.12, 0.12, -0.02);
+  sigil.lineTo(0.34, -0.16);
+  sigil.quadraticCurveTo(0.1, -0.16, 0.04, -0.3);
+  sigil.lineTo(-0.02, -0.58);
+  sigil.quadraticCurveTo(-0.1, -0.32, -0.26, -0.44);
   sigil.closePath();
 
   const geo = new THREE.ExtrudeGeometry(sigil, {
-    depth: 0.12,
+    depth: 0.09,
     bevelEnabled: true,
-    bevelThickness: 0.075,
-    bevelSize: 0.018,
-    bevelSegments: 5,
+    bevelThickness: 0.085,
+    bevelSize: 0.016,
+    bevelSegments: 6,
     curveSegments: 16,
   });
   geo.center();
@@ -156,15 +293,31 @@ export function createArtifact() {
   corePlate.userData.hotspotId = 'core';
   corePlate.scale.setScalar(0.92);
 
-  // Sculpted liquid-metal cyber-star sigil seated inside the winged crest.
+  // Flush graffiti spray-tag layer clipped cleanly to corePlate's exact winged face.
+  const graffitiTex = createGraffitiTexture();
+  const sprayMat = new THREE.MeshStandardMaterial({
+    map: graffitiTex,
+    transparent: true,
+    alphaTest: 0.08,
+    roughness: 0.42,
+    metalness: 0.12,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+  });
+  const graffitiSpray = new THREE.Mesh(createGraffitiSurfaceGeometry(), sprayMat);
+  graffitiSpray.name = 'graffitiSpray';
+  graffitiSpray.position.set(0, 0, 0.116);
+  corePlate.add(graffitiSpray);
+
+  // Sculpted 3D wildstyle graffiti arrow-crown sigil seated inside the diamond void.
   const sigilMat = new THREE.MeshStandardMaterial({
     color: defaultPreset.accentHex,
-    metalness: 0.9,
-    roughness: 0.14,
+    metalness: 0.92,
+    roughness: 0.11,
   });
   const innerSigil = new THREE.Mesh(createInnerSigilGeometry(), sigilMat);
   innerSigil.name = 'innerSigil';
-  innerSigil.position.set(0, 0, 0.1);
+  innerSigil.position.set(0, 0.04, 0.11);
   corePlate.add(innerSigil);
 
   const gimbalRing = new THREE.Mesh(createGimbalGeometry(), ringMat.clone());
@@ -246,6 +399,7 @@ export function createArtifact() {
   function getTriangleCount() {
     let total = 0;
     total += countGeometryTriangles(corePlate.geometry);
+    total += countGeometryTriangles(graffitiSpray.geometry);
     total += countGeometryTriangles(innerSigil.geometry);
     total += countGeometryTriangles(gimbalRing.geometry);
     total += countGeometryTriangles(fastenerArray.geometry) * fastenerArray.count;
@@ -261,6 +415,9 @@ export function createArtifact() {
 
     corePlate.geometry.dispose();
     corePlate.material.dispose();
+    graffitiSpray.geometry.dispose();
+    graffitiSpray.material.dispose();
+    graffitiTex.dispose();
     innerSigil.geometry.dispose();
     innerSigil.material.dispose();
     gimbalRing.geometry.dispose();

@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeAll } from 'vitest';
 import * as THREE from 'three';
 
 beforeAll(() => {
+  HTMLCanvasElement.prototype.getContext = () => null;
   if (typeof window.matchMedia !== 'function') {
     window.matchMedia = (query) => ({
       matches: false,
