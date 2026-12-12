@@ -111,7 +111,7 @@ export const MATERIAL_PRESETS = {
     roughness: 0.52,
     clearcoat: 0.25,
     iridescence: 0.15,
-    accentHex: '#ff5a36',
+    accentHex: '#c91e32',
   },
   chrome: {
     id: 'chrome',

@@ -57,13 +57,16 @@ describe('5-Act App Shell & Fallback Bootstrap', () => {
       expect(document.getElementById(id)).toBeTruthy();
     }
 
-    expect(document.getElementById('act-drop').classList.contains('gallery-light')).toBe(true);
+    expect(document.getElementById('act-drop').classList.contains('goth-crypt')).toBe(true);
+    expect(html).toMatch(/UnifrakturMaguntia/);
+    expect(html).toMatch(/Cinzel/);
 
     expect(document.querySelector('.brand-mark svg.brand-graffiti')).toBeTruthy();
     expect(document.querySelectorAll('.brand-mark svg.brand-graffiti path').length).toBeGreaterThanOrEqual(6);
     expect(document.querySelector('.footer-brand svg.brand-graffiti')).toBeTruthy();
     expect(document.getElementById('hotspot-layer').getAttribute('aria-hidden')).toBe('true');
     const css = fs.readFileSync(path.resolve(process.cwd(), 'src/style.css'), 'utf-8');
+    expect(css).toMatch(/--accent:\s*#c91e32/i);
     expect(css).toMatch(/#hotspot-layer\s*\{[^}]*visibility:\s*hidden/s);
     expect(css).toMatch(/#hotspot-layer\.is-visible\s*\{[^}]*visibility:\s*visible/s);
   });

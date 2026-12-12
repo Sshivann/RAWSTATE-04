@@ -49,8 +49,8 @@ export function mountCatalog(gridEl, products, onAdd, options = {}) {
           aria-label="Save ${product.title}"
           title="Save piece"
         >
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M6 3h12v18l-6-4-6 4V3z" />
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6Z" />
           </svg>
         </button>
         <img

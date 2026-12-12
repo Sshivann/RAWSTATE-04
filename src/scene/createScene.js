@@ -103,7 +103,7 @@ export function createScene(canvas) {
   renderer.toneMappingExposure = 1.15;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#09090b');
+  scene.background = new THREE.Color('#050506');
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   const roomEnv = new RoomEnvironment();
@@ -120,7 +120,7 @@ export function createScene(canvas) {
   keyLight.castShadow = false;
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight('#8ea4ff', 0.6);
+  const rimLight = new THREE.DirectionalLight('#7c6b94', 0.75);
   rimLight.position.set(-4, 2, -4);
   rimLight.castShadow = false;
   scene.add(rimLight);

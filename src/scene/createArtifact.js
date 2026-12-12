@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { MATERIAL_PRESETS } from '../data/products.js';
 
-const HOVER_GLOW_HEX = '#3d150a';
+const HOVER_GLOW_HEX = '#4a0b16';
 
 /**
  * Compute triangle count for a single BufferGeometry.
@@ -90,11 +90,11 @@ function createGraffitiTexture() {
 
     // Spray-paint mist clusters across wings
     const specks = [
-      [210, 360, '#f4f2ee'],
-      [810, 380, '#ff5a36'],
-      [280, 620, '#ff5a36'],
-      [740, 610, '#f4f2ee'],
-      [512, 160, '#f4f2ee'],
+      [210, 360, '#eae6de'],
+      [810, 380, '#c91e32'],
+      [280, 620, '#c91e32'],
+      [740, 610, '#eae6de'],
+      [512, 160, '#eae6de'],
     ];
     for (const [cx, cy, color] of specks) {
       ctx.fillStyle = color;
@@ -114,8 +114,8 @@ function createGraffitiTexture() {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    // Vermilion graffiti slash & arrow wing flare (left wing)
-    ctx.strokeStyle = '#ff5a36';
+    // Crimson graffiti slash & arrow wing flare (left wing)
+    ctx.strokeStyle = '#c91e32';
     ctx.lineWidth = 18;
     ctx.beginPath();
     ctx.moveTo(140, 340);
@@ -125,7 +125,7 @@ function createGraffitiTexture() {
     ctx.stroke();
 
     // Bone-white handstyle tag strokes & drips (right wing)
-    ctx.strokeStyle = '#f4f2ee';
+    ctx.strokeStyle = '#eae6de';
     ctx.lineWidth = 16;
     ctx.beginPath();
     ctx.moveTo(680, 330);
@@ -136,10 +136,10 @@ function createGraffitiTexture() {
 
     // Paint drips hanging from spray strokes
     const drips = [
-      [195, 452, 85, '#ff5a36', 8],
-      [295, 495, 110, '#ff5a36', 6],
-      [740, 435, 95, '#f4f2ee', 7],
-      [815, 515, 75, '#f4f2ee', 6],
+      [195, 452, 85, '#c91e32', 8],
+      [295, 495, 110, '#c91e32', 6],
+      [740, 435, 95, '#eae6de', 7],
+      [815, 515, 75, '#eae6de', 6],
     ];
     for (const [dx, dy, len, color, width] of drips) {
       ctx.strokeStyle = color;
