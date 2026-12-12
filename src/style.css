@@ -293,10 +293,11 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 12px clamp(16px, 4vw, 48px);
-  background: rgba(5, 5, 6, 0.88);
+  gap: clamp(10px, 1.4vw, 20px);
+  padding: 12px clamp(14px, 2.5vw, 32px);
+  background: rgba(5, 5, 6, 0.9);
   border-bottom: var(--border-silver);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(14px);
 }
 
@@ -310,26 +311,70 @@ button {
 .brand-mark {
   display: inline-flex;
   align-items: center;
+  gap: 11px;
   color: var(--ink-primary);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.brand-graffiti {
+.brand-crest {
   display: block;
+  flex-shrink: 0;
   height: auto;
-  max-width: 100%;
+  filter: drop-shadow(0 0 10px rgba(201, 30, 50, 0.28));
   transition: transform 0.28s ease, filter 0.28s ease;
 }
 
-.brand-mark:hover .brand-graffiti {
-  transform: skewX(-4deg) scale(1.03);
-  filter: drop-shadow(0 0 10px rgba(201, 30, 50, 0.5));
+.brand-mark:hover .brand-crest {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 14px rgba(230, 46, 69, 0.55));
+}
+
+.brand-lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1;
+}
+
+.brand-title-word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  color: var(--ink-primary);
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.9),
+    0 0 14px rgba(234, 230, 222, 0.14);
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.brand-subtitle-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  color: var(--ink-muted);
+}
+
+.brand-dagger,
+.brand-issue {
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+
+.brand-mark:hover .brand-title-word {
+  color: #ffffff;
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.9),
+    0 0 16px rgba(201, 30, 50, 0.45);
 }
 
 .status-pill {
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  padding: 4px 8px;
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  padding: 3px 7px;
   border: var(--border-hairline);
   color: var(--ink-muted);
   white-space: nowrap;
@@ -342,16 +387,42 @@ button {
 
 .top-nav {
   display: flex;
-  gap: 16px;
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  align-items: center;
+  gap: clamp(12px, 1.3vw, 20px);
+  font-size: 10.5px;
+  letter-spacing: 0.13em;
   color: var(--ink-muted);
+}
+
+.top-nav a {
+  position: relative;
+  padding: 6px 2px;
+  white-space: nowrap;
+  transition: color 0.22s ease, text-shadow 0.22s ease;
+}
+
+.top-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent-bright);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.24s ease;
 }
 
 .top-nav a.is-active,
 .top-nav a:hover {
   color: var(--ink-primary);
   text-shadow: 0 0 12px rgba(201, 30, 50, 0.55);
+}
+
+.top-nav a.is-active::after,
+.top-nav a:hover::after {
+  transform: scaleX(1);
 }
 
 .countdown-chip {
@@ -372,9 +443,9 @@ button {
 
 .ghost-btn,
 .solid-btn {
-  padding: 7px 12px;
+  padding: 6px 10px;
   font-size: 11px;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.1em;
   white-space: nowrap;
   border: var(--border-silver);
   background: transparent;
@@ -436,24 +507,63 @@ button {
 }
 
 .hero-copy {
-  max-width: 540px;
+  max-width: clamp(500px, 44vw, 600px);
+}
+
+.hero-brand-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 22px;
+  padding: 10px 18px 10px 12px;
+  background: rgba(11, 11, 14, 0.72);
+  border: var(--border-silver);
+  border-left: 2px solid var(--accent-bright);
+  backdrop-filter: blur(8px);
+}
+
+.hero-crest-icon {
+  flex-shrink: 0;
+  color: var(--ink-primary);
+  filter: drop-shadow(0 0 10px rgba(201, 30, 50, 0.35));
+}
+
+.hero-brand-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hero-brand-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: var(--ink-primary);
+}
+
+.hero-brand-sub {
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--accent-bright);
 }
 
 .hero-title {
-  margin: 0 0 20px;
+  margin: 0 0 22px;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.3rem, 5vw, 4.9rem);
-  line-height: 0.96;
-  letter-spacing: 0.02em;
-  text-shadow: 0 10px 32px rgba(0, 0, 0, 0.85);
+  font-size: clamp(2.75rem, 5.75vw, 5.5rem);
+  line-height: 0.94;
+  letter-spacing: 0.025em;
+  text-shadow: 0 12px 36px rgba(0, 0, 0, 0.9);
 }
 
 .hero-lead {
-  margin: 0 0 30px;
-  max-width: 430px;
-  color: rgba(234, 230, 222, 0.78);
-  font-size: 13px;
+  margin: 0 0 32px;
+  max-width: 475px;
+  color: rgba(234, 230, 222, 0.8);
+  font-size: 13.5px;
+  line-height: 1.65;
 }
 
 .hero-actions {
@@ -1215,6 +1325,29 @@ button {
   color: var(--ink-primary);
 }
 
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+  color: var(--ink-primary);
+}
+
+.footer-brand .brand-crest {
+  width: 58px;
+  height: 58px;
+}
+
+.footer-brand .brand-title-word {
+  font-size: 26px;
+  letter-spacing: 0.15em;
+}
+
+.footer-brand .brand-subtitle-row {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+}
+
 .footer-copy {
   margin: 0;
   color: var(--ink-muted);
@@ -1578,20 +1711,25 @@ button {
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 1150px) {
+@media (max-width: 1360px) {
+  .status-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 1120px) {
   .catalog-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .site-footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .status-pill,
   .countdown-chip {
     display: none;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .top-nav {
     display: none;
   }
@@ -1637,11 +1775,20 @@ button {
     padding: 10px 14px;
   }
   .brand-mark {
-    max-width: 158px;
+    gap: 8px;
+    max-width: 185px;
   }
-  .brand-mark .brand-graffiti {
-    width: 148px;
-    height: 29px;
+  .brand-mark .brand-crest {
+    width: 32px;
+    height: 32px;
+  }
+  .brand-title-word {
+    font-size: 15.5px;
+    letter-spacing: 0.11em;
+  }
+  .brand-subtitle-row {
+    font-size: 7.5px;
+    letter-spacing: 0.15em;
   }
   .ghost-btn,
   .solid-btn {
@@ -1654,8 +1801,21 @@ button {
   .fit-size-grid {
     grid-template-columns: 1fr;
   }
+  .hero-brand-banner {
+    gap: 10px;
+    padding: 8px 12px 8px 10px;
+    margin-bottom: 16px;
+  }
+  .hero-brand-title {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+  .hero-brand-sub {
+    font-size: 8.5px;
+    letter-spacing: 0.12em;
+  }
   .hero-title {
-    font-size: clamp(1.7rem, 7.2vw, 2.2rem);
+    font-size: clamp(2.05rem, 8.6vw, 2.7rem);
   }
   .hero-scroll-cue {
     font-size: 9px;

@@ -61,9 +61,11 @@ describe('5-Act App Shell & Fallback Bootstrap', () => {
     expect(html).toMatch(/UnifrakturMaguntia/);
     expect(html).toMatch(/Cinzel/);
 
-    expect(document.querySelector('.brand-mark svg.brand-graffiti')).toBeTruthy();
-    expect(document.querySelectorAll('.brand-mark svg.brand-graffiti path').length).toBeGreaterThanOrEqual(6);
-    expect(document.querySelector('.footer-brand svg.brand-graffiti')).toBeTruthy();
+    expect(document.querySelector('.brand-mark svg.brand-crest')).toBeTruthy();
+    expect(document.querySelectorAll('.brand-mark svg.brand-crest path').length).toBeGreaterThanOrEqual(7);
+    expect(document.querySelector('.brand-mark .brand-title-word')?.textContent).toContain('RAWSTATE');
+    expect(document.querySelector('.hero-brand-banner svg.hero-crest-icon')).toBeTruthy();
+    expect(document.querySelector('.footer-brand svg.brand-crest')).toBeTruthy();
     expect(document.getElementById('hotspot-layer').getAttribute('aria-hidden')).toBe('true');
     const css = fs.readFileSync(path.resolve(process.cwd(), 'src/style.css'), 'utf-8');
     expect(css).toMatch(/--accent:\s*#c91e32/i);

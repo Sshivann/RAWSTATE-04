@@ -14,28 +14,34 @@ function countGeometryTriangles(geometry) {
 }
 
 /**
- * Shared winged crest 2D shape used by both the 3D core monolith and its front graffiti coat.
+ * Shared Gothic cathedral lancet shield 2D shape used by the 3D relic monolith and engraved filigree plate.
  */
 function createCoreShape() {
   const outer = new THREE.Shape();
-  outer.moveTo(0, 1.06);
-  outer.bezierCurveTo(0.14, 0.62, 0.5, 0.5, 0.94, 0.42);
-  outer.quadraticCurveTo(0.6, 0.2, 0.5, 0.05);
-  outer.lineTo(0.74, -0.2);
-  outer.quadraticCurveTo(0.4, -0.22, 0.28, -0.38);
-  outer.quadraticCurveTo(0.13, -0.74, 0, -1.06);
-  outer.quadraticCurveTo(-0.13, -0.74, -0.28, -0.38);
-  outer.quadraticCurveTo(-0.4, -0.22, -0.74, -0.2);
-  outer.lineTo(-0.5, 0.05);
-  outer.quadraticCurveTo(-0.6, 0.2, -0.94, 0.42);
-  outer.bezierCurveTo(-0.5, 0.5, -0.14, 0.62, 0, 1.06);
+  outer.moveTo(0, 1.12);
+  outer.quadraticCurveTo(0.18, 0.88, 0.36, 0.82);
+  outer.lineTo(0.46, 0.94);
+  outer.lineTo(0.5, 0.68);
+  outer.quadraticCurveTo(0.7, 0.58, 0.9, 0.44);
+  outer.quadraticCurveTo(0.68, 0.08, 0.64, -0.26);
+  outer.lineTo(0.76, -0.34);
+  outer.quadraticCurveTo(0.36, -0.82, 0, -1.14);
+  outer.quadraticCurveTo(-0.36, -0.82, -0.76, -0.34);
+  outer.lineTo(-0.64, -0.26);
+  outer.quadraticCurveTo(-0.68, 0.08, -0.9, 0.44);
+  outer.quadraticCurveTo(-0.7, 0.58, -0.5, 0.68);
+  outer.lineTo(-0.46, 0.94);
+  outer.lineTo(-0.36, 0.82);
+  outer.quadraticCurveTo(-0.18, 0.88, 0, 1.12);
   outer.closePath();
 
+  // Pointed cathedral lancet arch void.
   const hole = new THREE.Path();
-  hole.moveTo(0, 0.56);
-  hole.lineTo(-0.34, 0.02);
-  hole.lineTo(0, -0.56);
-  hole.lineTo(0.34, 0.02);
+  hole.moveTo(0, 0.64);
+  hole.quadraticCurveTo(-0.32, 0.44, -0.44, 0.14);
+  hole.quadraticCurveTo(-0.38, -0.26, 0, -0.64);
+  hole.quadraticCurveTo(0.38, -0.26, 0.44, 0.14);
+  hole.quadraticCurveTo(0.32, 0.44, 0, 0.64);
   hole.closePath();
   outer.holes.push(hole);
 
@@ -43,40 +49,40 @@ function createCoreShape() {
 }
 
 /**
- * Create the extruded beveled winged crest core geometry.
+ * Create the extruded beveled Gothic cathedral shield geometry.
  */
 function createCoreGeometry() {
   const geo = new THREE.ExtrudeGeometry(createCoreShape(), {
     depth: 0.11,
     bevelEnabled: true,
-    bevelThickness: 0.055,
-    bevelSize: 0.032,
-    bevelSegments: 5,
-    curveSegments: 18,
+    bevelThickness: 0.06,
+    bevelSize: 0.036,
+    bevelSegments: 6,
+    curveSegments: 22,
   });
   geo.center();
   return geo;
 }
 
 /**
- * Create a planar surface overlay matching the exact core silhouette with normalized UVs [0..1].
+ * Create a planar surface overlay matching the exact shield silhouette with normalized UVs [0..1].
  */
 function createGraffitiSurfaceGeometry() {
-  const geo = new THREE.ShapeGeometry(createCoreShape(), 18);
+  const geo = new THREE.ShapeGeometry(createCoreShape(), 22);
   const pos = geo.attributes.position;
   const uv = new Float32Array(pos.count * 2);
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const y = pos.getY(i);
-    uv[i * 2] = (x + 0.96) / 1.92;
-    uv[i * 2 + 1] = (y + 1.08) / 2.16;
+    uv[i * 2] = (x + 0.92) / 1.84;
+    uv[i * 2 + 1] = (y + 1.15) / 2.28;
   }
   geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   return geo;
 }
 
 /**
- * Paint a procedural 1024x1024 street graffiti spray-tag texture onto an offscreen canvas.
+ * Paint procedural 1024x1024 cathedral filigree tracery and chiseled "04" insignia onto an offscreen canvas.
  */
 function createGraffitiTexture() {
   const size = 1024;
@@ -87,98 +93,72 @@ function createGraffitiTexture() {
 
   if (ctx) {
     ctx.clearRect(0, 0, size, size);
-
-    // Spray-paint mist clusters across wings
-    const specks = [
-      [210, 360, '#eae6de'],
-      [810, 380, '#c91e32'],
-      [280, 620, '#c91e32'],
-      [740, 610, '#eae6de'],
-      [512, 160, '#eae6de'],
-    ];
-    for (const [cx, cy, color] of specks) {
-      ctx.fillStyle = color;
-      for (let i = 0; i < 42; i++) {
-        const ang = (i * 2.399) % (Math.PI * 2);
-        const dist = ((i * 19) % 72) + 4;
-        const r = ((i % 4) + 1) * 1.4;
-        ctx.globalAlpha = 0.28 + ((i % 5) * 0.11);
-        ctx.beginPath();
-        ctx.arc(cx + Math.cos(ang) * dist, cy + Math.sin(ang) * dist, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // Wildstyle handstyle diagonal slashes & drips on wings
-    ctx.globalAlpha = 0.92;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    // Crimson graffiti slash & arrow wing flare (left wing)
+    // Symmetrical crimson Gothic tracery ribs along shield wings & lower blade
+    ctx.globalAlpha = 0.92;
     ctx.strokeStyle = '#c91e32';
-    ctx.lineWidth = 18;
-    ctx.beginPath();
-    ctx.moveTo(140, 340);
-    ctx.quadraticCurveTo(280, 310, 345, 375);
-    ctx.lineTo(205, 455);
-    ctx.quadraticCurveTo(300, 480, 365, 535);
-    ctx.stroke();
-
-    // Bone-white handstyle tag strokes & drips (right wing)
-    ctx.strokeStyle = '#eae6de';
-    ctx.lineWidth = 16;
-    ctx.beginPath();
-    ctx.moveTo(680, 330);
-    ctx.lineTo(860, 345);
-    ctx.quadraticCurveTo(780, 415, 700, 445);
-    ctx.lineTo(820, 520);
-    ctx.stroke();
-
-    // Paint drips hanging from spray strokes
-    const drips = [
-      [195, 452, 85, '#c91e32', 8],
-      [295, 495, 110, '#c91e32', 6],
-      [740, 435, 95, '#eae6de', 7],
-      [815, 515, 75, '#eae6de', 6],
-    ];
-    for (const [dx, dy, len, color, width] of drips) {
-      ctx.strokeStyle = color;
-      ctx.fillStyle = color;
-      ctx.lineWidth = width;
-      ctx.beginPath();
-      ctx.moveTo(dx, dy);
-      ctx.lineTo(dx, dy + len);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(dx, dy + len + 4, width * 0.75, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Stencil 04 & street crown marks top/bottom
-    ctx.save();
-    ctx.translate(512, 230);
-    ctx.rotate(-0.14);
-    ctx.strokeStyle = '#f4f2ee';
     ctx.lineWidth = 10;
     ctx.beginPath();
-    ctx.moveTo(-48, 18);
-    ctx.lineTo(-56, -22);
-    ctx.lineTo(-18, -4);
-    ctx.lineTo(0, -34);
-    ctx.lineTo(18, -4);
-    ctx.lineTo(56, -22);
-    ctx.lineTo(48, 18);
-    ctx.closePath();
+    // Left turret -> shoulder filigree
+    ctx.moveTo(265, 145);
+    ctx.lineTo(295, 215);
+    ctx.quadraticCurveTo(185, 290, 120, 340);
+    ctx.quadraticCurveTo(195, 455, 200, 610);
+    ctx.lineTo(132, 662);
+    // Right turret -> shoulder filigree
+    ctx.moveTo(759, 145);
+    ctx.lineTo(729, 215);
+    ctx.quadraticCurveTo(839, 290, 904, 340);
+    ctx.quadraticCurveTo(829, 455, 824, 610);
+    ctx.lineTo(892, 662);
     ctx.stroke();
-    ctx.restore();
 
+    // Inner bone-silver lancet hairline framing
+    ctx.globalAlpha = 0.78;
+    ctx.strokeStyle = '#eae6de';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(512, 52);
+    ctx.quadraticCurveTo(410, 130, 355, 195);
+    ctx.moveTo(512, 52);
+    ctx.quadraticCurveTo(614, 130, 669, 195);
+    // Lower V-flute framing around 04 crest
+    ctx.moveTo(310, 742);
+    ctx.lineTo(512, 955);
+    ctx.lineTo(714, 742);
+    ctx.stroke();
+
+    // Subtle Gothic spire diamond & crosshair at upper pediment
+    ctx.globalAlpha = 0.95;
+    ctx.fillStyle = '#c91e32';
+    ctx.beginPath();
+    ctx.moveTo(512, 86);
+    ctx.lineTo(532, 118);
+    ctx.lineTo(512, 150);
+    ctx.lineTo(492, 118);
+    ctx.closePath();
+    ctx.fill();
+
+    // Chiseled Roman/Serif "04" hallmark anchored on the lower cathedral blade
     ctx.save();
-    ctx.translate(512, 845);
-    ctx.rotate(-0.1);
-    ctx.fillStyle = '#f4f2ee';
-    ctx.font = '800 54px sans-serif';
+    ctx.translate(512, 836);
+    ctx.fillStyle = '#eae6de';
+    ctx.font = '800 72px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('04', 0, 16);
+    ctx.textBaseline = 'middle';
+    ctx.fillText('04', 0, 0);
+
+    // Flanking crimson serif bars around 04
+    ctx.strokeStyle = '#c91e32';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(-118, 0);
+    ctx.lineTo(-70, 0);
+    ctx.moveTo(70, 0);
+    ctx.lineTo(118, 0);
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -188,29 +168,50 @@ function createGraffitiTexture() {
 }
 
 /**
- * Create a sculpted 3D wildstyle graffiti arrow-crown tag emblem suspended inside the core void.
+ * Create a sculpted 3D symmetrical Gothic dagger-cross relic suspended inside the cathedral portal.
  */
 function createInnerSigilGeometry() {
   const sigil = new THREE.Shape();
-  // Sleek chiseled wildstyle lightning-arrow slash with crisp waist so the diamond portal stays visible.
-  sigil.moveTo(-0.26, -0.44);
-  sigil.quadraticCurveTo(-0.07, -0.1, -0.09, 0.04);
-  sigil.lineTo(-0.32, 0.16);
-  sigil.quadraticCurveTo(-0.08, 0.24, 0.02, 0.56);
-  sigil.lineTo(0.08, 0.26);
-  sigil.lineTo(0.32, 0.36);
-  sigil.quadraticCurveTo(0.14, 0.12, 0.12, -0.02);
-  sigil.lineTo(0.34, -0.16);
-  sigil.quadraticCurveTo(0.1, -0.16, 0.04, -0.3);
-  sigil.lineTo(-0.02, -0.58);
-  sigil.quadraticCurveTo(-0.1, -0.32, -0.26, -0.44);
+  sigil.moveTo(0, 0.58);
+  sigil.lineTo(0.11, 0.4);
+  sigil.lineTo(0.065, 0.18);
+  sigil.lineTo(0.14, 0.12);
+  sigil.lineTo(0.36, 0.15);
+  sigil.lineTo(0.48, 0.22);
+  sigil.lineTo(0.41, 0.04);
+  sigil.lineTo(0.48, -0.12);
+  sigil.lineTo(0.34, -0.06);
+  sigil.lineTo(0.13, -0.05);
+  sigil.lineTo(0.065, -0.12);
+  sigil.lineTo(0.055, -0.42);
+  sigil.lineTo(0, -0.64);
+  sigil.lineTo(-0.055, -0.42);
+  sigil.lineTo(-0.065, -0.12);
+  sigil.lineTo(-0.13, -0.05);
+  sigil.lineTo(-0.34, -0.06);
+  sigil.lineTo(-0.48, -0.12);
+  sigil.lineTo(-0.41, 0.04);
+  sigil.lineTo(-0.48, 0.22);
+  sigil.lineTo(-0.36, 0.15);
+  sigil.lineTo(-0.14, 0.12);
+  sigil.lineTo(-0.065, 0.18);
+  sigil.lineTo(-0.11, 0.4);
   sigil.closePath();
 
+  // Sharp Gothic lozenge core opening
+  const portal = new THREE.Path();
+  portal.moveTo(0, 0.11);
+  portal.lineTo(-0.07, 0.04);
+  portal.lineTo(0, -0.03);
+  portal.lineTo(0.07, 0.04);
+  portal.closePath();
+  sigil.holes.push(portal);
+
   const geo = new THREE.ExtrudeGeometry(sigil, {
-    depth: 0.09,
+    depth: 0.08,
     bevelEnabled: true,
-    bevelThickness: 0.085,
-    bevelSize: 0.016,
+    bevelThickness: 0.055,
+    bevelSize: 0.015,
     bevelSegments: 6,
     curveSegments: 16,
   });
@@ -219,19 +220,21 @@ function createInnerSigilGeometry() {
 }
 
 /**
- * Create a razor-stepped CNC aerospace gimbal halo via LatheGeometry.
+ * Create a multi-fluted Gothic cathedral gimbal halo via LatheGeometry.
  */
 function createGimbalGeometry() {
   const profile = [
-    new THREE.Vector2(1.06, -0.042),
-    new THREE.Vector2(1.2, -0.048),
-    new THREE.Vector2(1.28, 0),
-    new THREE.Vector2(1.2, 0.048),
-    new THREE.Vector2(1.06, 0.042),
-    new THREE.Vector2(1.02, 0),
-    new THREE.Vector2(1.06, -0.042),
+    new THREE.Vector2(1.04, -0.046),
+    new THREE.Vector2(1.13, -0.058),
+    new THREE.Vector2(1.21, -0.042),
+    new THREE.Vector2(1.3, 0),
+    new THREE.Vector2(1.21, 0.042),
+    new THREE.Vector2(1.13, 0.058),
+    new THREE.Vector2(1.04, 0.046),
+    new THREE.Vector2(1.0, 0),
+    new THREE.Vector2(1.04, -0.046),
   ];
-  const geo = new THREE.LatheGeometry(profile, 64);
+  const geo = new THREE.LatheGeometry(profile, 72);
   geo.rotateX(Math.PI / 2);
   return geo;
 }
@@ -293,31 +296,31 @@ export function createArtifact() {
   corePlate.userData.hotspotId = 'core';
   corePlate.scale.setScalar(0.92);
 
-  // Flush graffiti spray-tag layer clipped cleanly to corePlate's exact winged face.
+  // Flush cathedral filigree & chiseled 04 layer clipped cleanly to corePlate's front shield face.
   const graffitiTex = createGraffitiTexture();
   const sprayMat = new THREE.MeshStandardMaterial({
     map: graffitiTex,
     transparent: true,
     alphaTest: 0.08,
-    roughness: 0.42,
-    metalness: 0.12,
+    roughness: 0.32,
+    metalness: 0.48,
     polygonOffset: true,
     polygonOffsetFactor: -1,
   });
   const graffitiSpray = new THREE.Mesh(createGraffitiSurfaceGeometry(), sprayMat);
   graffitiSpray.name = 'graffitiSpray';
-  graffitiSpray.position.set(0, 0, 0.116);
+  graffitiSpray.position.set(0, 0, 0.118);
   corePlate.add(graffitiSpray);
 
-  // Sculpted 3D wildstyle graffiti arrow-crown sigil seated inside the diamond void.
+  // Sculpted 3D symmetrical Gothic dagger-cross relic seated cleanly inside the cathedral lancet void.
   const sigilMat = new THREE.MeshStandardMaterial({
     color: defaultPreset.accentHex,
-    metalness: 0.92,
-    roughness: 0.11,
+    metalness: 0.9,
+    roughness: 0.14,
   });
   const innerSigil = new THREE.Mesh(createInnerSigilGeometry(), sigilMat);
   innerSigil.name = 'innerSigil';
-  innerSigil.position.set(0, 0.04, 0.11);
+  innerSigil.position.set(0, 0.02, 0.13);
   corePlate.add(innerSigil);
 
   const gimbalRing = new THREE.Mesh(createGimbalGeometry(), ringMat.clone());
@@ -325,7 +328,8 @@ export function createArtifact() {
   gimbalRing.userData.hotspotId = 'ring';
   gimbalRing.rotation.z = Math.PI * 0.12;
 
-  const pinGeo = new THREE.CylinderGeometry(0.036, 0.036, 0.15, 6);
+  // Faceted hexagonal Gothic reliquary studs mounted radially onto the halo ring.
+  const pinGeo = new THREE.CylinderGeometry(0.014, 0.052, 0.22, 6);
   pinGeo.rotateX(Math.PI / 2);
   const fastenerCount = 8;
   const fastenerArray = new THREE.InstancedMesh(pinGeo, fastenerMat.clone(), fastenerCount);
@@ -336,7 +340,7 @@ export function createArtifact() {
   const radius = 1.15;
   for (let i = 0; i < fastenerCount; i++) {
     const angle = (i / fastenerCount) * Math.PI * 2;
-    dummy.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 0);
+    dummy.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 0.02);
     dummy.rotation.set(0, 0, angle);
     dummy.updateMatrix();
     fastenerArray.setMatrixAt(i, dummy.matrix);
