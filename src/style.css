@@ -417,23 +417,46 @@ body.mobile-lite .poster-fallback img {
 .brand-lockup {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   line-height: 1;
+}
+
+.brand-word-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .brand-title-word {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 24px;
-  letter-spacing: 0.06em;
+  font-style: italic;
+  font-size: 27px;
+  letter-spacing: 0.02em;
   color: var(--ink-primary);
+  transform: skewX(-4deg);
+}
+
+.brand-badge-04 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  background: var(--accent);
+  color: var(--bg-primary);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1;
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
 }
 
 .brand-subtitle-row {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 9px;
+  font-size: 8px;
   letter-spacing: 0.2em;
   color: var(--ink-muted);
 }
@@ -1995,15 +2018,21 @@ body.mobile-lite .poster-fallback img {
     height: 30px;
   }
   .brand-title-word {
-    font-size: 18px;
+    font-size: 19px;
   }
-  .brand-subtitle-row {
-    font-size: 7.5px;
-    letter-spacing: 0.14em;
+  .brand-badge-04 {
+    font-size: 11px;
+    padding: 2px 5px;
+  }
+  .top-bar-right {
+    gap: 5px;
+  }
+  .top-bar .brand-subtitle-row {
+    display: none;
   }
   .ghost-btn,
   .solid-btn {
-    padding: 5px 7px;
+    padding: 5px 6px;
     font-size: 9.5px;
   }
   .catalog-grid,
