@@ -294,21 +294,14 @@ button {
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   color: var(--ink-primary);
   white-space: nowrap;
   flex-shrink: 0;
+  transition: transform 0.16s linear;
 }
 
-.brand-crest {
-  display: block;
-  flex-shrink: 0;
-  height: auto;
-  transition: transform 0.18s linear;
-}
-
-.brand-mark:hover .brand-crest {
-  transform: scale(1.06);
+.brand-mark:hover {
+  transform: skewX(-2deg);
 }
 
 .brand-lockup {
@@ -497,45 +490,6 @@ button {
 .hero-copy {
   width: 100%;
   max-width: 1280px;
-}
-
-.hero-brand-banner {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 22px;
-  padding: 9px 16px 9px 12px;
-  background: rgba(18, 18, 21, 0.85);
-  border: var(--border-silver);
-  border-left: 3px solid var(--accent);
-}
-
-.hero-crest-icon {
-  flex-shrink: 0;
-  color: var(--ink-primary);
-}
-
-.hero-brand-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.hero-brand-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 15px;
-  letter-spacing: 0.16em;
-  color: var(--ink-primary);
-}
-
-.hero-brand-sub {
-  font-size: 9.5px;
-  letter-spacing: 0.16em;
-  color: var(--accent);
 }
 
 .hero-title {
@@ -1789,15 +1743,8 @@ button {
   .top-bar-right {
     gap: 5px;
   }
-  .brand-mark {
-    gap: 7px;
-  }
-  .brand-mark .brand-crest {
-    width: 30px;
-    height: 30px;
-  }
   .brand-title-word {
-    font-size: 19px;
+    font-size: 20px;
   }
   .brand-badge-04 {
     font-size: 11px;
@@ -1817,14 +1764,6 @@ button {
   .site-footer-grid,
   .fit-size-grid {
     grid-template-columns: 1fr;
-  }
-  .hero-brand-banner {
-    gap: 9px;
-    padding: 8px 12px 8px 10px;
-    margin-bottom: 14px;
-  }
-  .hero-brand-title {
-    font-size: 12px;
   }
   .hero-title {
     font-size: clamp(2.9rem, 13.5vw, 4.4rem);

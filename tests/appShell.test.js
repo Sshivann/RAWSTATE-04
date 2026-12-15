@@ -69,11 +69,10 @@ describe('Streamlined Brutalist App Shell (Zero 3D Module)', () => {
     expect(html).toMatch(/Barlow\+Condensed|Space\+Grotesk/);
     expect(html).toMatch(/JetBrains\+Mono/);
 
-    expect(document.querySelector('.brand-mark svg.brand-crest')).toBeTruthy();
-    expect(document.querySelectorAll('.brand-mark svg.brand-crest path').length).toBeGreaterThanOrEqual(4);
+    expect(document.querySelector('.brand-mark svg')).toBeNull();
+    expect(document.querySelector('.footer-brand svg')).toBeNull();
+    expect(document.querySelector('#act-hero svg')).toBeNull();
     expect(document.querySelector('.brand-mark .brand-title-word')?.textContent).toContain('RAWSTATE');
-    expect(document.querySelector('.hero-brand-banner svg.hero-crest-icon')).toBeTruthy();
-    expect(document.querySelector('.footer-brand svg.brand-crest')).toBeTruthy();
 
     const css = fs.readFileSync(path.resolve(process.cwd(), 'src/style.css'), 'utf-8');
     expect(css).toMatch(/--bg-primary:\s*#0a0a0a/i);
