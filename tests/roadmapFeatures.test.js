@@ -98,23 +98,21 @@ describe('Beyond the Drop PDF Roadmap Features', () => {
     sound.destroy();
   });
 
-  it('activates mobile-lite loop mode on narrow mobile viewports (<= 640px) without loading heavy WebGL', async () => {
+  it('disables desktop custom cursor on narrow mobile viewports (<= 640px) while booting cleanly', async () => {
     const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
     document.documentElement.innerHTML = html;
 
     const origWidth = window.innerWidth;
     const origMatchMedia = window.matchMedia;
-    const origGetContext = HTMLCanvasElement.prototype.getContext;
     const origIO = globalThis.IntersectionObserver;
 
     Object.defineProperty(window, 'innerWidth', { value: 390, configurable: true });
-    window.matchMedia = () => ({
-      matches: false,
-      media: '',
+    window.matchMedia = (q) => ({
+      matches: q.includes('pointer: fine'),
+      media: q,
       addEventListener: () => {},
       removeEventListener: () => {},
     });
-    HTMLCanvasElement.prototype.getContext = (type) => (type === 'webgl2' ? {} : null);
     globalThis.IntersectionObserver = class {
       observe() {}
       disconnect() {}
@@ -124,15 +122,13 @@ describe('Beyond the Drop PDF Roadmap Features', () => {
       const { initApp } = await import('../src/main.js');
       const app = initApp();
 
-      expect(document.body.classList.contains('mobile-lite')).toBe(true);
       expect(document.body.classList.contains('has-custom-cursor')).toBe(false);
-      expect(document.getElementById('mobile-3d-toggle').hidden).toBe(false);
+      expect(document.getElementById('preloader').classList.contains('is-done')).toBe(true);
 
       app.destroy();
     } finally {
       Object.defineProperty(window, 'innerWidth', { value: origWidth, configurable: true });
       window.matchMedia = origMatchMedia;
-      HTMLCanvasElement.prototype.getContext = origGetContext;
       globalThis.IntersectionObserver = origIO;
     }
   });

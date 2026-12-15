@@ -1,8 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   CAPSULE_PRODUCTS,
-  MATERIAL_PRESETS,
-  HOTSPOTS,
+  STOCKISTS,
   LOOKBOOK_FRAMES,
   DISPATCH_MESSAGES,
   EDITORIAL_SPLITS,
@@ -14,21 +13,21 @@ import {
   SHIPPING_THRESHOLD,
 } from '../src/data/products.js';
 
-describe('Capsule 04 catalog & scene data', () => {
-  it('defines 4 distinct capsule garments with S-XL sizes, fitSpecs, and local image paths', () => {
+describe('Capsule 04 catalog, stockists & fit data', () => {
+  it('defines 4 distinct capsule garments with S-XL sizes, scarcity counts, fitSpecs, and local images', () => {
     expect(CAPSULE_PRODUCTS).toHaveLength(4);
     for (const item of CAPSULE_PRODUCTS) {
       expect(item.sizes).toEqual(['S', 'M', 'L', 'XL']);
       expect(item.image).toMatch(/^\/images\/.+\.png$/);
       expect(item.price).toBeGreaterThan(0);
+      expect(item.initialStock).toBeGreaterThan(0);
       expect(item.fitSpecs).toBeTruthy();
       expect(item.fitSpecs.silhouette).toBeTruthy();
     }
   });
 
-  it('defines 4 material presets, 3 hotspots, 2 lookbook frames, and editorial/fit modules', () => {
-    expect(Object.keys(MATERIAL_PRESETS)).toEqual(['obsidian', 'chrome', 'vermilion', 'holo']);
-    expect(HOTSPOTS).toHaveLength(3);
+  it('defines 4 stockists, 2 lookbook frames, editorial splits, manifesto slides, and fit profiles', () => {
+    expect(STOCKISTS).toHaveLength(4);
     expect(LOOKBOOK_FRAMES).toHaveLength(2);
     expect(DISPATCH_MESSAGES.length).toBeGreaterThanOrEqual(3);
     expect(EDITORIAL_SPLITS).toHaveLength(2);

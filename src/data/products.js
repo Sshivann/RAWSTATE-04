@@ -108,88 +108,6 @@ export const CAPSULE_PRODUCTS = [
   },
 ];
 
-export const MATERIAL_PRESETS = {
-  obsidian: {
-    id: 'obsidian',
-    label: 'OBSIDIAN MATTE',
-    code: 'MAT // 01',
-    coreColor: '#16161b',
-    ringColor: '#777a86',
-    shieldColor: '#232630',
-    metalness: 0.45,
-    roughness: 0.52,
-    clearcoat: 0.25,
-    iridescence: 0.15,
-    accentHex: '#ff5a36',
-  },
-  chrome: {
-    id: 'chrome',
-    label: 'RAW CHROME',
-    code: 'MAT // 02',
-    coreColor: '#d8dae0',
-    ringColor: '#f4f2ee',
-    shieldColor: '#a6b1c2',
-    metalness: 0.96,
-    roughness: 0.09,
-    clearcoat: 0.9,
-    iridescence: 0.12,
-    accentHex: '#f4f2ee',
-  },
-  vermilion: {
-    id: 'vermilion',
-    label: 'SIGNAL VERMILION',
-    code: 'MAT // 03',
-    coreColor: '#ff5a36',
-    ringColor: '#1f1f26',
-    shieldColor: '#ff7d5e',
-    metalness: 0.72,
-    roughness: 0.24,
-    clearcoat: 0.85,
-    iridescence: 0.2,
-    accentHex: '#ff5a36',
-  },
-  holo: {
-    id: 'holo',
-    label: 'HOLOGRAPHIC VOID',
-    code: 'MAT // 04',
-    coreColor: '#1e2230',
-    ringColor: '#9fb4d8',
-    shieldColor: '#6ee7ff',
-    metalness: 0.85,
-    roughness: 0.14,
-    clearcoat: 1.0,
-    iridescence: 1.0,
-    accentHex: '#7de2ff',
-  },
-};
-
-export const HOTSPOTS = [
-  {
-    id: 'core',
-    index: '01',
-    label: '01 CORE',
-    partKey: 'corePlate',
-    specTitle: 'CNC CARAPACE CORE',
-    specDetail: 'Forged 6061-T6 tactical buckle chassis with hazard stencil reliefs and matte anodizing.',
-  },
-  {
-    id: 'ring',
-    index: '02',
-    label: '02 RING',
-    partKey: 'gimbalRing',
-    specTitle: 'GRADE-5 TITANIUM COLLAR',
-    specDetail: 'Stepped CNC gimbal collar anchored by 8 instanced Torx fasteners for zero-play torque.',
-  },
-  {
-    id: 'seal',
-    index: '03',
-    label: '03 SEAL',
-    partKey: 'shieldArc',
-    specTitle: 'BALLISTIC VISOR ARC',
-    specDetail: 'Hydrophobic smoked polycarbonate blade engineered for 3-layer storm shell integration.',
-  },
-];
-
 export const STOCKISTS = [
   {
     city: 'TOKYO // SHIBUYA',
@@ -241,7 +159,7 @@ export const LOOKBOOK_FRAMES = [
 export const DISPATCH_MESSAGES = [
   'FREE EXPRESS DISPATCH OVER $300 // CAPSULE DROP 04 LIVE',
   'ENTER VAULT CODE "RAW04" TO STAMP PRIORITY DISPATCH',
-  'ISSUE 04 HARDWARE: GRADE-5 TITANIUM & 580GSM OBSIDIAN FLEECE',
+  'ISSUE 04 SPEC: 580GSM OBSIDIAN FLEECE & BALLISTIC NYLON',
 ];
 
 export const EDITORIAL_SPLITS = [
@@ -285,10 +203,10 @@ export const MANIFESTO_SLIDES = [
   {
     id: 'slide-03',
     code: 'ARCHIVE // 03 OF 03',
-    title: 'TYPE-04 CYBER-CREST CHASSIS',
-    caption: 'Real-time studio AgX optics modeling every custom fastener and optical visor seal.',
-    image: '/images/hero-poster.png',
-    alt: 'RAWSTATE Type-04 cyber-sigil hardware sculpture render',
+    title: '3L WEATHERPROOF SHELL SPECIMEN',
+    caption: 'Seam-sealed ripstop membrane with Aquaguard hardware and hazard utility pulls.',
+    image: '/images/shell-02.png',
+    alt: 'RAWSTATE 3-layer tactical storm shell jacket studio frame',
   },
 ];
 

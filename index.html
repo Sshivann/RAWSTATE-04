@@ -6,18 +6,18 @@
     <title>RAWSTATE // 04 — Capsule Drop 04</title>
     <meta
       name="description"
-      content="RAWSTATE // 04 — Quiet maximalism flagship drop with real-time interactive 3D CNC hardware, hazard utility systems, and Capsule 04 archive outerwear."
+      content="RAWSTATE // 04 — Brutalist streetwear flagship drop featuring heavyweight obsidian fleece, 3L storm outerwear, and Capsule 04 archive doors."
     />
     <meta property="og:title" content="RAWSTATE // 04 — Capsule Drop 04" />
     <meta
       property="og:description"
-      content="Explore the TYPE-04 interactive 3D buckle monolith and shop Capsule Drop 04."
+      content="Limited Capsule Drop 04 utility streetwear, UTC drop clock, and global flagship doors."
     />
-    <meta property="og:image" content="/images/hero-poster.png" />
+    <meta property="og:image" content="/images/lookbook-01.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -26,7 +26,7 @@
       <div class="preloader-inner">
         <div class="preloader-meta">
           <span>RAWSTATE // 04</span>
-          <span>BOOTING TYPE-04 RIG</span>
+          <span>INITIALIZING DROP 04</span>
         </div>
         <div class="preloader-track">
           <div class="preloader-bar"></div>
@@ -39,31 +39,6 @@
 
     <div id="route-wipe" class="route-wipe camo-surface" aria-hidden="true">
       <span class="route-wipe-tag">RAWSTATE // SIGNAL CUT</span>
-    </div>
-
-    <div class="poster-fallback" aria-hidden="true">
-      <img src="/images/hero-poster.png" alt="RAWSTATE Type-04 Hardware Monolith" />
-    </div>
-
-    <canvas
-      id="webgl"
-      role="img"
-      aria-label="Interactive 3D RAWSTATE Capsule 04 modular artifact"
-    ></canvas>
-
-    <div id="hotspot-layer" aria-hidden="true" aria-label="3D hardware specification pins">
-      <button type="button" class="hotspot-pin" data-hotspot="core">
-        <span class="hotspot-dot"></span>
-        <span>01 CORE</span>
-      </button>
-      <button type="button" class="hotspot-pin" data-hotspot="ring">
-        <span class="hotspot-dot"></span>
-        <span>02 RING</span>
-      </button>
-      <button type="button" class="hotspot-pin" data-hotspot="seal">
-        <span class="hotspot-dot"></span>
-        <span>03 SEAL</span>
-      </button>
     </div>
 
     <div id="announcement-bar" class="announcement-bar ui-interactive">
@@ -130,10 +105,9 @@
 
       <nav class="top-nav" aria-label="Capsule navigation">
         <a href="#act-hero" data-nav="hero" class="is-active">01 HERO</a>
-        <a href="#act-deconstruct" data-nav="deconstruct">02 SPECS</a>
-        <a href="#act-lab" data-nav="lab">03 LAB</a>
-        <a href="#act-drop" data-nav="drop">04 DROP</a>
-        <a href="#act-vault" data-nav="vault">05 WORLD</a>
+        <a href="#act-drop" data-nav="drop">02 DROP</a>
+        <a href="#act-editorial" data-nav="editorial">03 EDITORIAL</a>
+        <a href="#act-vault" data-nav="vault">04 WORLD</a>
       </nav>
 
       <div class="top-bar-right">
@@ -141,7 +115,13 @@
           <span class="countdown-label">ENDS</span>
           <span id="drop-countdown">72:00:00:00</span>
         </div>
-        <button type="button" id="sound-toggle" class="ghost-btn" aria-pressed="false" aria-label="Toggle UI sound">
+        <button
+          type="button"
+          id="sound-toggle"
+          class="ghost-btn"
+          aria-pressed="false"
+          aria-label="Toggle UI sound"
+        >
           SFX: OFF
         </button>
         <button type="button" id="saved-toggle" class="ghost-btn" aria-label="View saved pieces">
@@ -193,103 +173,59 @@
               <span class="hero-brand-title"
                 >RAWSTATE <span class="brand-badge-04">04</span></span
               >
-              <span class="hero-brand-sub">CONCRETE UTILITY &amp; TYPE-04 HARDWARE</span>
+              <span class="hero-brand-sub">WINTER CAPSULE // CONCRETE UTILITY</span>
             </div>
           </div>
+
           <h1 class="hero-title">
             BUILT FOR<br />
             <span class="accent-word">THE DROP.</span>
           </h1>
-          <p class="hero-lead">
-            580GSM enzyme-washed fleece, 3-layer storm shells, and Grade-5 CNC buckle hardware
-            calibrated around the rotatable Type-04 monolith.
-          </p>
-          <div class="hero-actions">
-            <a href="#act-drop" id="explore-drop-btn" class="primary-cta">SHOP DROP 04</a>
-            <a href="#act-deconstruct" id="explore-deconstruct-btn" class="secondary-cta"
-              >INSPECT 3D RIG</a
-            >
-            <button type="button" id="mobile-3d-toggle" class="secondary-cta mobile-only-cta" hidden>
-              LOAD LIVE 3D
-            </button>
+
+          <div class="hero-bottom-deck">
+            <div class="hero-cta-col">
+              <p class="hero-lead">
+                580GSM enzyme-washed fleece, 3-layer storm shells, and articulated ballistic trousers
+                released strictly under 72-hour UTC scarcity windows.
+              </p>
+              <div class="hero-actions">
+                <a href="#act-drop" id="explore-drop-btn" class="primary-cta">SHOP DROP 04</a>
+                <a href="#act-vault" id="explore-world-btn" class="secondary-cta"
+                  >STOCKISTS &amp; VAULT</a
+                >
+              </div>
+            </div>
+
+            <div class="hero-manifesto-grid" aria-label="Drop specifications">
+              <div class="manifesto-cell">
+                <span class="manifesto-key">RELEASE CADENCE</span>
+                <strong class="manifesto-val">72H FIXED UTC</strong>
+              </div>
+              <div class="manifesto-cell">
+                <span class="manifesto-key">CHASSIS FABRIC</span>
+                <strong class="manifesto-val">580GSM / 3L SHELL</strong>
+              </div>
+              <div class="manifesto-cell">
+                <span class="manifesto-key">NUMBERED EDITION</span>
+                <strong class="manifesto-val">RS-04 AUTHENTICATED</strong>
+              </div>
+              <div class="manifesto-cell">
+                <span class="manifesto-key">FLAGSHIP DOORS</span>
+                <strong class="manifesto-val">TYO · LDN · NYC · SEL</strong>
+              </div>
+            </div>
           </div>
         </div>
         <div class="hero-scroll-cue">
-          <span>DRAG RIG TO ORBIT // HOVER FOR TELEMETRY</span>
-          <span>SCROLL TO DECONSTRUCT ↓</span>
-        </div>
-      </section>
-
-      <section id="act-deconstruct" class="act act-deconstruct">
-        <div class="deconstruct-panel brutal-panel ui-interactive">
-          <p class="eyebrow">02 // HARDWARE DECONSTRUCTION</p>
-          <h2 class="section-title">MILLED FOR <span class="accent-inline">IMPACT</span>.</h2>
-          <p class="section-sub">
-            Click a pinned 3D node on the exploded monolith—or toggle an assembly below—to inspect
-            tolerances built into Issue 04 silhouettes.
-          </p>
-          <div class="spec-tabs" id="spec-tabs" role="tablist" aria-label="Artifact sub-assemblies">
-            <button type="button" class="spec-tab is-active" data-hotspot="core">01 CORE</button>
-            <button type="button" class="spec-tab" data-hotspot="ring">02 RING</button>
-            <button type="button" class="spec-tab" data-hotspot="seal">03 SEAL</button>
-          </div>
-          <div id="hotspot-readout" class="spec-readout">
-            <div class="spec-readout-code">SPEC // 01</div>
-            <h3 id="hotspot-title">CNC CARAPACE CORE</h3>
-            <p id="hotspot-detail">
-              Forged 6061-T6 tactical buckle chassis with hazard stencil reliefs and matte
-              anodizing.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="act-lab" class="act act-lab">
-        <div id="lab-drag-zone" class="lab-drag-zone" aria-label="Drag horizontally to spin 3D model">
-          <div class="drag-reticle">
-            <span>360° ORBIT STAGE</span>
-            <span>DRAG HORIZONTALLY TO ROTATE</span>
-          </div>
-        </div>
-
-        <div class="lab-panel brutal-panel ui-interactive">
-          <p class="eyebrow">03 // MATERIAL LAB</p>
-          <h2 class="section-title">FINISH <span class="accent-inline">SWITCHER</span>.</h2>
-          <p class="section-sub">
-            Swap live PBR surface calibrations across the Type-04 monolith under studio AgX optics.
-          </p>
-          <div class="preset-grid" id="preset-grid" role="group" aria-label="Material finishes">
-            <button type="button" class="preset-btn is-active" data-preset="obsidian">
-              <span class="preset-swatch" style="background: #16161b"></span>
-              <span>OBSIDIAN MATTE</span>
-            </button>
-            <button type="button" class="preset-btn" data-preset="chrome">
-              <span class="preset-swatch" style="background: #d8dae0"></span>
-              <span>RAW CHROME</span>
-            </button>
-            <button type="button" class="preset-btn" data-preset="vermilion">
-              <span class="preset-swatch" style="background: #ff5a36"></span>
-              <span>SIGNAL VERMILION</span>
-            </button>
-            <button type="button" class="preset-btn" data-preset="holo">
-              <span
-                class="preset-swatch"
-                style="background: linear-gradient(135deg, #27324d, #6ee7ff)"
-              ></span>
-              <span>HOLOGRAPHIC VOID</span>
-            </button>
-          </div>
-          <div class="lab-telemetry">
-            <span id="lab-active-code">MAT // 01 — OBSIDIAN MATTE</span>
-            <span id="lab-render-stats">AgX STUDIO · 60FPS TARGET</span>
-          </div>
+          <span>RAWSTATE ARCHIVE // ISSUE 04</span>
+          <span>SCROLL TO SHOP DROP 04 ↓</span>
         </div>
       </section>
 
       <section id="act-drop" class="act act-drop gallery-brutalist">
         <div class="section-header ui-interactive">
           <div>
-            <p class="eyebrow">04 // CAPSULE DROP 04</p>
+            <p class="eyebrow">02 // CAPSULE DROP 04</p>
             <h2 class="section-title">DROP 04 // <span class="accent-inline">GRID</span>.</h2>
           </div>
           <div class="store-utility-row">
@@ -317,7 +253,7 @@
       <section id="act-vault" class="act act-vault">
         <div class="vault-banner brutal-panel ui-interactive">
           <div>
-            <p class="eyebrow">05 // VAULT 04 + ARCHIVE</p>
+            <p class="eyebrow">04 // VAULT 04 + ARCHIVE</p>
             <h2 class="section-title">
               PRIORITY <span class="accent-inline">DISPATCH</span> ACCESS.
             </h2>
@@ -434,10 +370,10 @@
 
           <div class="footer-col">
             <h4>SYSTEM</h4>
-            <a href="#act-hero">01 TYPE-04 RIG</a>
-            <a href="#act-deconstruct">02 HARDWARE SPECS</a>
-            <a href="#act-lab">03 MATERIAL LAB</a>
-            <a href="#act-drop">04 DROP GRID</a>
+            <a href="#act-hero">01 HERO</a>
+            <a href="#act-drop">02 DROP GRID</a>
+            <a href="#act-editorial">03 EDITORIAL</a>
+            <a href="#act-vault">04 WORLD &amp; DOORS</a>
           </div>
 
           <div class="footer-col">
@@ -465,7 +401,7 @@
               <option value="EUR">EUROPE · EUR (€)</option>
               <option value="JPY">TOKYO · JPY (¥)</option>
             </select>
-            <span id="perf-telemetry-note" class="footer-meta-note">FMP READY // UTC SYNC</span>
+            <span id="perf-telemetry-note" class="footer-meta-note">ZERO-3D TYPOGRAPHIC // UTC SYNC</span>
           </div>
         </footer>
       </section>
@@ -619,7 +555,7 @@
           <div class="egg-schematic">
             <img
               src="/images/lookbook-02.png"
-              alt="Prototype CNC buckle macro detail"
+              alt="Prototype garment hardware macro detail"
               loading="lazy"
             />
           </div>

@@ -1,27 +1,15 @@
 import './style.css';
-import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import {
   CAPSULE_PRODUCTS,
-  MATERIAL_PRESETS,
-  HOTSPOTS,
   STOCKISTS,
   DISPATCH_MESSAGES,
   EDITORIAL_SPLITS,
   MANIFESTO_SLIDES,
   INTRO_SKIP_STORAGE_KEY,
 } from './data/products.js';
-import {
-  hasWebGL,
-  isReducedMotion,
-  computeCameraZ,
-  createScene,
-} from './scene/createScene.js';
-import { createArtifact } from './scene/createArtifact.js';
-import { createInteractions } from './scene/interactions.js';
-import { createScrollTimeline } from './scene/scrollTimeline.js';
 import { createCartStore, mountCartDrawer } from './ui/cartDrawer.js';
 import { mountCatalog } from './ui/catalog.js';
 import { mountVault } from './ui/vault.js';
@@ -36,7 +24,13 @@ import {
   mountNewsletterForm,
 } from './ui/showcase.js';
 
-const HOTSPOT_BY_ID = new Map(HOTSPOTS.map((h) => [h.id, h]));
+function isReducedMotion() {
+  try {
+    return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+  } catch {
+    return false;
+  }
+}
 
 function renderEditorialSplits(container, splits, onFilterClick) {
   if (!container) return;
@@ -105,26 +99,11 @@ function persistIntroSkip() {
   }
 }
 
-function shouldUseMobileLiteMode() {
-  if (typeof window === 'undefined') return false;
-  const params = new URLSearchParams(window.location.search);
-  if (params.has('poster') || params.has('webgl')) return false;
-  const isSmallScreen = typeof window.innerWidth === 'number' && window.innerWidth > 0 && window.innerWidth <= 640;
-  const saveData = Boolean(window.navigator?.connection?.saveData);
-  return isSmallScreen || saveData;
-}
-
 /**
- * Bootstrap RAWSTATE // 04 storefront, stockists, sound, cursor, and WebGL scene per PDF roadmap.
+ * Bootstrap RAWSTATE // 04 storefront, stockists, sound, custom cursor, and scroll choreography.
  */
 export function initApp() {
   const reducedMotion = isReducedMotion();
-  const isPosterCapture =
-    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('poster');
-  if (isPosterCapture) {
-    document.body.classList.add('poster-capture');
-  }
-
   let activeCurrency = 'USD';
   let activeFilter = 'all';
 
@@ -132,7 +111,7 @@ export function initApp() {
     toggleBtn: document.getElementById('sound-toggle'),
   });
   const cursorCtrl = createCustomCursor({
-    reducedMotion: reducedMotion || isPosterCapture,
+    reducedMotion,
   });
 
   const ticker = mountAnnouncementBar({
@@ -196,7 +175,7 @@ export function initApp() {
   };
   easterTriggerBtn?.addEventListener('click', openEasterEgg);
 
-  // Secret Easter egg: tapping the brand emblem 5 times rapidly opens the quarantined CAMO-04 schematic.
+  // Secret Easter egg: tapping the RS brand emblem 5 times rapidly opens the quarantined CAMO-04 schematic.
   let brandTapCount = 0;
   let brandTapTimer = null;
   const brandMark = document.querySelector('.brand-mark');
@@ -334,6 +313,45 @@ export function initApp() {
   });
 
   let lenis = null;
+  let tickerCallback = null;
+  const scrollTriggers = [];
+  const navLinks = Array.from(document.querySelectorAll('.top-nav a[data-nav]'));
+
+  function setActiveNav(actName) {
+    for (const link of navLinks) {
+      link.classList.toggle('is-active', link.dataset.nav === actName);
+    }
+  }
+
+  if (!reducedMotion && typeof ResizeObserver === 'function') {
+    gsap.registerPlugin(ScrollTrigger);
+    lenis = new Lenis({ autoRaf: false });
+    lenis.on('scroll', ScrollTrigger.update);
+    tickerCallback = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(tickerCallback);
+    gsap.ticker.lagSmoothing(0);
+
+    const sectionMap = [
+      { id: '#act-hero', nav: 'hero' },
+      { id: '#act-drop', nav: 'drop' },
+      { id: '#act-editorial', nav: 'editorial' },
+      { id: '#act-vault', nav: 'vault' },
+    ];
+    for (const item of sectionMap) {
+      const el = document.querySelector(item.id);
+      if (!el) continue;
+      scrollTriggers.push(
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 55%',
+          end: 'bottom 45%',
+          onEnter: () => setActiveNav(item.nav),
+          onEnterBack: () => setActiveNav(item.nav),
+        })
+      );
+    }
+  }
+
   const routeWipeEl = document.getElementById('route-wipe');
   let routeWipeTimer = null;
 
@@ -385,225 +403,6 @@ export function initApp() {
     }
   );
 
-  const specTabs = Array.from(document.querySelectorAll('#spec-tabs .spec-tab'));
-  const hotspotPins = Array.from(document.querySelectorAll('#hotspot-layer .hotspot-pin'));
-  const hotspotTitle = document.getElementById('hotspot-title');
-  const hotspotDetail = document.getElementById('hotspot-detail');
-  const readoutCode = document.querySelector('.spec-readout-code');
-
-  function selectHotspot(id) {
-    const spec = HOTSPOT_BY_ID.get(id);
-    if (!spec) return;
-    sound.playClick();
-    if (readoutCode) readoutCode.textContent = `SPEC // ${spec.index}`;
-    if (hotspotTitle) hotspotTitle.textContent = spec.specTitle;
-    if (hotspotDetail) hotspotDetail.textContent = spec.specDetail;
-    for (const tab of specTabs) {
-      tab.classList.toggle('is-active', tab.dataset.hotspot === id);
-    }
-    for (const pin of hotspotPins) {
-      pin.classList.toggle('is-active', pin.dataset.hotspot === id);
-    }
-  }
-
-  for (const tab of specTabs) {
-    tab.addEventListener('click', () => selectHotspot(tab.dataset.hotspot));
-  }
-  for (const pin of hotspotPins) {
-    pin.addEventListener('click', () => selectHotspot(pin.dataset.hotspot));
-  }
-
-  // Remembered skippable intro preloader (strictly < 3s).
-  const skipBtn = document.getElementById('skip-preloader-btn');
-  const handleSkipIntro = () => {
-    persistIntroSkip();
-    sound.playWipe();
-    dismissPreloader(true);
-  };
-  skipBtn?.addEventListener('click', handleSkipIntro);
-  if (isIntroSkippedInStorage()) {
-    dismissPreloader(true);
-  }
-
-  const telemetryNote = document.getElementById('perf-telemetry-note');
-  const canvas = document.getElementById('webgl');
-  const posterFallback = document.querySelector('.poster-fallback');
-  const mobileToggleBtn = document.getElementById('mobile-3d-toggle');
-
-  const cleanupUiOnly = () => {
-    window.clearTimeout(brandTapTimer);
-    window.clearTimeout(routeWipeTimer);
-    skipBtn?.removeEventListener('click', handleSkipIntro);
-    easterTriggerBtn?.removeEventListener('click', openEasterEgg);
-    eggModal.destroy();
-    cursorCtrl?.destroy();
-    sound.destroy();
-    ticker.destroy();
-    carousel.destroy();
-    fitVerify.destroy();
-    vault.destroy();
-  };
-
-  if (!canvas || !hasWebGL()) {
-    document.body.classList.add('no-webgl');
-    if (telemetryNote) telemetryNote.textContent = 'POSTER FALLBACK // ZERO-GL MODE';
-    dismissPreloader();
-    return { destroy: cleanupUiOnly };
-  }
-
-  let sceneApi = null;
-  let artifact = null;
-  let interactions = null;
-  let scrollCtrl = null;
-  let io = null;
-  let onResize = null;
-  let syncPausedState = null;
-  let tickerCallback = null;
-
-  function bootWebGL() {
-    if (sceneApi) return true;
-    document.body.classList.remove('mobile-lite');
-
-    try {
-      sceneApi = createScene(canvas, {
-        enableGrain: !isPosterCapture,
-        reducedMotion,
-      });
-      artifact = createArtifact();
-      sceneApi.scene.add(artifact.rig);
-    } catch {
-      artifact?.dispose();
-      sceneApi?.dispose();
-      sceneApi = null;
-      artifact = null;
-      document.body.classList.add('no-webgl');
-      dismissPreloader();
-      return false;
-    }
-
-    const hotspotLayer = document.getElementById('hotspot-layer');
-    const navLinks = Array.from(document.querySelectorAll('.top-nav a[data-nav]'));
-    let activeAct = 'hero';
-
-    function handleActChange(nextAct) {
-      activeAct = nextAct;
-      const showHotspots = nextAct === 'deconstruct';
-      if (hotspotLayer) {
-        hotspotLayer.classList.toggle('is-visible', showHotspots);
-        hotspotLayer.setAttribute('aria-hidden', String(!showHotspots));
-      }
-      for (const link of navLinks) {
-        link.classList.toggle('is-active', link.dataset.nav === nextAct);
-      }
-    }
-
-    interactions = createInteractions({
-      camera: sceneApi.camera,
-      rig: artifact.rig,
-      interactables: artifact.interactables,
-      hoverTarget: artifact.hoverTarget,
-      labDragZone: document.getElementById('lab-drag-zone'),
-      reducedMotion,
-      onHotspotSelect: (id) => {
-        selectHotspot(id);
-        if (activeAct !== 'deconstruct') {
-          scrollToSection('#act-deconstruct', true);
-        }
-      },
-    });
-
-    const baseCameraZ = computeCameraZ(sceneApi.camera.aspect);
-    scrollCtrl = createScrollTimeline({
-      artifactGroup: artifact.artifactGroup,
-      parts: artifact.parts,
-      camera: sceneApi.camera,
-      shadowPlane: sceneApi.shadowPlane,
-      baseCameraZ,
-      reducedMotion,
-      onActChange: handleActChange,
-    });
-
-    const projVec = new THREE.Vector3();
-    const pinMap = new Map(hotspotPins.map((el) => [el.dataset.hotspot, el]));
-    const labStatsEl = document.getElementById('lab-render-stats');
-    let frameCounter = 0;
-
-    function projectHotspots() {
-      if (activeAct !== 'deconstruct') return;
-      const w = window.innerWidth || 1440;
-      const h = window.innerHeight || 900;
-      for (const [key, anchor] of Object.entries(artifact.anchors)) {
-        const pinEl = pinMap.get(key);
-        if (!pinEl) continue;
-        anchor.getWorldPosition(projVec);
-        projVec.project(sceneApi.camera);
-        if (projVec.z > 1) continue;
-        const rawX = (projVec.x * 0.5 + 0.5) * w;
-        const rawY = (-projVec.y * 0.5 + 0.5) * h;
-        const x = Math.max(16, Math.min(w - 112, rawX));
-        const y = Math.max(72, Math.min(h - 48, rawY));
-        pinEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      }
-    }
-
-    sceneApi.setLoopCallback((dt) => {
-      interactions.update(dt);
-      projectHotspots();
-      frameCounter += 1;
-      if (frameCounter === 1) {
-        requestAnimationFrame(() => {
-          posterFallback?.classList.add('is-hidden');
-          dismissPreloader();
-        });
-      }
-      if (frameCounter % 30 === 1 && labStatsEl) {
-        const calls = sceneApi.renderer.info.render.calls;
-        const tris = artifact.getTriangleCount();
-        labStatsEl.textContent = `${calls} DRAW CALLS · ${tris.toLocaleString()} TRIS · AgX + GLSL GRAIN`;
-      }
-    });
-
-    let canvasVisible = true;
-    syncPausedState = () => {
-      sceneApi.setPaused(!canvasVisible || document.hidden);
-    };
-
-    io = new IntersectionObserver(([entry]) => {
-      canvasVisible = entry.isIntersecting;
-      syncPausedState();
-    });
-    io.observe(canvas);
-    document.addEventListener('visibilitychange', syncPausedState);
-
-    onResize = () => {
-      const nextZ = sceneApi.resize();
-      scrollCtrl.destroy();
-      scrollCtrl = createScrollTimeline({
-        artifactGroup: artifact.artifactGroup,
-        parts: artifact.parts,
-        camera: sceneApi.camera,
-        shadowPlane: sceneApi.shadowPlane,
-        baseCameraZ: nextZ,
-        reducedMotion,
-        onActChange: handleActChange,
-      });
-      ScrollTrigger.refresh();
-    };
-    window.addEventListener('resize', onResize);
-
-    if (telemetryNote) telemetryNote.textContent = 'LIVE 3D + GLSL GRAIN // UTC SYNC';
-    return true;
-  }
-
-  if (!reducedMotion && typeof ResizeObserver === 'function') {
-    gsap.registerPlugin(ScrollTrigger);
-    lenis = new Lenis({ autoRaf: false });
-    lenis.on('scroll', ScrollTrigger.update);
-    tickerCallback = (time) => lenis.raf(time * 1000);
-    gsap.ticker.add(tickerCallback);
-    gsap.ticker.lagSmoothing(0);
-  }
-
   const anchorLinks = Array.from(document.querySelectorAll('a[href^="#act-"]'));
   for (const link of anchorLinks) {
     link.addEventListener('click', (e) => {
@@ -615,55 +414,42 @@ export function initApp() {
     });
   }
 
-  const presetBtns = Array.from(document.querySelectorAll('#preset-grid .preset-btn'));
-  const labActiveCode = document.getElementById('lab-active-code');
-  for (const btn of presetBtns) {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.preset;
-      const preset = MATERIAL_PRESETS[key];
-      if (!preset) return;
-      sound.playClick();
-      artifact?.applyMaterialPreset(key);
-      for (const b of presetBtns) {
-        b.classList.toggle('is-active', b.dataset.preset === key);
-      }
-      if (labActiveCode) {
-        labActiveCode.textContent = `${preset.code} — ${preset.label}`;
-      }
-    });
+  // Remembered skippable intro preloader (dismissed cleanly on first paint).
+  const skipBtn = document.getElementById('skip-preloader-btn');
+  const handleSkipIntro = () => {
+    persistIntroSkip();
+    sound.playWipe();
+    dismissPreloader(true);
+  };
+  skipBtn?.addEventListener('click', handleSkipIntro);
+  if (isIntroSkippedInStorage() || reducedMotion) {
+    dismissPreloader(true);
+  } else {
+    dismissPreloader();
   }
 
-  if (shouldUseMobileLiteMode()) {
-    document.body.classList.add('mobile-lite');
-    if (telemetryNote) telemetryNote.textContent = 'MOBILE LITE LOOP // UTC SYNC';
-    if (mobileToggleBtn) {
-      mobileToggleBtn.hidden = false;
-      mobileToggleBtn.addEventListener('click', () => {
-        sound.playWipe();
-        mobileToggleBtn.hidden = true;
-        bootWebGL();
-      });
-    }
-    dismissPreloader();
-  } else {
-    bootWebGL();
-  }
+  const telemetryNote = document.getElementById('perf-telemetry-note');
+  if (telemetryNote) telemetryNote.textContent = 'ZERO-3D TYPOGRAPHIC // UTC SYNC';
 
   const destroy = () => {
-    if (onResize) window.removeEventListener('resize', onResize);
-    if (syncPausedState) document.removeEventListener('visibilitychange', syncPausedState);
-    io?.disconnect();
+    window.clearTimeout(brandTapTimer);
+    window.clearTimeout(routeWipeTimer);
+    skipBtn?.removeEventListener('click', handleSkipIntro);
+    easterTriggerBtn?.removeEventListener('click', openEasterEgg);
+    for (const st of scrollTriggers) st.kill();
     if (tickerCallback) gsap.ticker.remove(tickerCallback);
     lenis?.destroy();
-    scrollCtrl?.destroy();
-    interactions?.destroy();
-    artifact?.dispose();
-    sceneApi?.dispose();
-    cleanupUiOnly();
+    eggModal.destroy();
+    cursorCtrl?.destroy();
+    sound.destroy();
+    ticker.destroy();
+    carousel.destroy();
+    fitVerify.destroy();
+    vault.destroy();
   };
 
   window.addEventListener('pagehide', destroy, { once: true });
-  return { destroy, sceneApi, artifact };
+  return { destroy };
 }
 
 if (typeof window !== 'undefined' && !import.meta.env?.VITEST) {
