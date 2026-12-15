@@ -3,35 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RAWSTATE // 04 — Gothic Capsule Drop 04</title>
+    <title>RAWSTATE // 04 — Capsule Drop 04</title>
     <meta
       name="description"
-      content="RAWSTATE // 04 — Nocturnal Gothic 3D streetwear capsule drop forged in obsidian, silver, and crimson."
+      content="RAWSTATE // 04 — Quiet maximalism flagship drop with real-time interactive 3D CNC hardware, hazard utility systems, and Capsule 04 archive outerwear."
     />
-    <meta property="og:title" content="RAWSTATE // 04 — Gothic Capsule Drop 04" />
+    <meta property="og:title" content="RAWSTATE // 04 — Capsule Drop 04" />
     <meta
       property="og:description"
-      content="Explore the TYPE-04 interactive 3D relic and shop Capsule Drop 04."
+      content="Explore the TYPE-04 interactive 3D buckle monolith and shop Capsule Drop 04."
     />
     <meta property="og:image" content="/images/hero-poster.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=UnifrakturMaguntia&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <div id="preloader" aria-hidden="false">
+    <div id="preloader" class="camo-surface" aria-hidden="false">
       <div class="preloader-inner">
         <div class="preloader-meta">
-          <span>RAWSTATE † 04</span>
-          <span>AWAKENING TYPE-04 RELIC</span>
+          <span>RAWSTATE // 04</span>
+          <span>BOOTING TYPE-04 RIG</span>
         </div>
         <div class="preloader-track">
           <div class="preloader-bar"></div>
         </div>
+        <button type="button" id="skip-preloader-btn" class="skip-intro-btn">
+          SKIP INTRO [ESC]
+        </button>
       </div>
+    </div>
+
+    <div id="route-wipe" class="route-wipe camo-surface" aria-hidden="true">
+      <span class="route-wipe-tag">RAWSTATE // SIGNAL CUT</span>
     </div>
 
     <div class="poster-fallback" aria-hidden="true">
@@ -77,82 +84,47 @@
           <svg
             class="brand-crest"
             viewBox="0 0 64 64"
-            width="44"
-            height="44"
+            width="38"
+            height="38"
             fill="none"
             aria-hidden="true"
           >
             <path
-              d="M32 3 Q21 10 10 18 L12 36 Q18 50 32 61 Q46 50 52 36 L54 18 Q43 10 32 3 Z"
-              fill="rgba(11, 11, 14, 0.92)"
+              d="M14 4 H50 L60 14 V50 L50 60 H14 L4 50 V14 Z"
+              fill="rgba(16, 16, 19, 0.94)"
               stroke="currentColor"
-              stroke-width="2"
-              stroke-linejoin="round"
+              stroke-width="2.4"
             />
             <path
-              d="M32 8 Q23 14 15 20.5 L16.5 34.5 Q21.5 46 32 55.5 Q42.5 46 47.5 34.5 L49 20.5 Q41 14 32 8 Z"
-              stroke="rgba(234, 230, 222, 0.42)"
-              stroke-width="1.2"
-            />
-            <path
-              d="M17 25 Q24.5 19 32 14 Q39.5 19 47 25 M20 39 L32 49 L44 39"
-              stroke="rgba(234, 230, 222, 0.48)"
-              stroke-width="1.2"
-              stroke-linecap="round"
-            />
-            <path
-              d="M32 10 L35 16 L33.8 24.2 L45 23.2 L50 21.5 L47.5 27 L50 32.5 L45 30.8 L33.8 29.8 L33.4 44 L32 54 L30.6 44 L30.2 29.8 L19 30.8 L14 32.5 L16.5 27 L14 21.5 L19 23.2 L30.2 24.2 L29 16 Z"
-              fill="#c91e32"
-              stroke="#e62e45"
-              stroke-width="0.9"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M22 10 L24 5 L27 9 M42 10 L40 5 L37 9 M30 4.5 L32 1.8 L34 4.5"
-              stroke="currentColor"
+              d="M18 12 H46 M18 52 H46 M12 18 V46 M52 18 V46"
+              stroke="rgba(244, 242, 238, 0.32)"
               stroke-width="1.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
             />
+            <path d="M32 14 L46 32 L32 50 L18 32 Z" fill="#ff5a36" />
+            <path d="M32 23 L39 32 L32 41 L25 32 Z" fill="#0a0a0a" stroke="currentColor" stroke-width="1.5" />
             <path
-              d="M26 21 L22 17 M38 21 L42 17 M26 33 L22 37 M38 33 L42 37"
-              stroke="currentColor"
-              stroke-width="1.3"
-              stroke-linecap="round"
-            />
-            <path
-              d="M32 22.5 L36.5 27 L32 31.5 L27.5 27 Z"
-              fill="#050506"
-              stroke="currentColor"
-              stroke-width="1.35"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M7.5 22 L10 18 L8.5 29 M56.5 22 L54 18 L55.5 29 M28 57.5 L32 62.5 L36 57.5"
-              stroke="#c91e32"
-              stroke-width="1.35"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              d="M4 18 H10 M54 18 H60 M4 46 H10 M54 46 H60 M32 4 V12 M32 52 V60"
+              stroke="#ff5a36"
+              stroke-width="2"
             />
           </svg>
           <span class="brand-lockup">
             <span class="brand-title-word">RAWSTATE</span>
             <span class="brand-subtitle-row"
-              ><span class="brand-dagger">†</span> ARCHIVE
-              <span class="brand-issue">04</span></span
+              ><span class="brand-dagger">//</span> DROP <span class="brand-issue">04</span></span
             >
           </span>
           <span class="sr-only">RAWSTATE // 04</span>
         </a>
-        <span id="vault-status-badge" class="status-pill">PUBLIC DROP WINDOW // LIVE</span>
+        <span id="vault-status-badge" class="status-pill">PUBLIC DROP // LIVE</span>
       </div>
 
       <nav class="top-nav" aria-label="Capsule navigation">
-        <a href="#act-hero" data-nav="hero" class="is-active">01 † HERO</a>
-        <a href="#act-deconstruct" data-nav="deconstruct">02 † SPECS</a>
-        <a href="#act-lab" data-nav="lab">03 † LAB</a>
-        <a href="#act-drop" data-nav="drop">04 † CRYPT</a>
-        <a href="#act-vault" data-nav="vault">05 † VAULT</a>
+        <a href="#act-hero" data-nav="hero" class="is-active">01 HERO</a>
+        <a href="#act-deconstruct" data-nav="deconstruct">02 SPECS</a>
+        <a href="#act-lab" data-nav="lab">03 LAB</a>
+        <a href="#act-drop" data-nav="drop">04 DROP</a>
+        <a href="#act-vault" data-nav="vault">05 WORLD</a>
       </nav>
 
       <div class="top-bar-right">
@@ -160,6 +132,9 @@
           <span class="countdown-label">ENDS</span>
           <span id="drop-countdown">72:00:00:00</span>
         </div>
+        <button type="button" id="sound-toggle" class="ghost-btn" aria-pressed="false" aria-label="Toggle UI sound">
+          SFX: OFF
+        </button>
         <button type="button" id="saved-toggle" class="ghost-btn" aria-label="View saved pieces">
           SAVED (<span id="saved-count">0</span>)
         </button>
@@ -177,64 +152,56 @@
             <svg
               class="hero-crest-icon"
               viewBox="0 0 64 64"
-              width="30"
-              height="30"
+              width="24"
+              height="24"
               fill="none"
               aria-hidden="true"
             >
               <path
-                d="M32 3 Q21 10 10 18 L12 36 Q18 50 32 61 Q46 50 52 36 L54 18 Q43 10 32 3 Z"
-                fill="rgba(11, 11, 14, 0.92)"
+                d="M14 4 H50 L60 14 V50 L50 60 H14 L4 50 V14 Z"
+                fill="rgba(16, 16, 19, 0.94)"
                 stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linejoin="round"
+                stroke-width="2.6"
               />
-              <path
-                d="M32 10 L35 16 L33.8 24.2 L45 23.2 L50 21.5 L47.5 27 L50 32.5 L45 30.8 L33.8 29.8 L33.4 44 L32 54 L30.6 44 L30.2 29.8 L19 30.8 L14 32.5 L16.5 27 L14 21.5 L19 23.2 L30.2 24.2 L29 16 Z"
-                fill="#c91e32"
-              />
-              <path
-                d="M32 22.5 L36.5 27 L32 31.5 L27.5 27 Z"
-                fill="#050506"
-                stroke="currentColor"
-                stroke-width="1.5"
-              />
+              <path d="M32 14 L46 32 L32 50 L18 32 Z" fill="#ff5a36" />
+              <path d="M32 23 L39 32 L32 41 L25 32 Z" fill="#0a0a0a" />
             </svg>
             <div class="hero-brand-meta">
-              <span class="hero-brand-title">RAWSTATE † ARCHIVE 04</span>
-              <span class="hero-brand-sub">NOCTURNAL OBSIDIAN &amp; CHROME RELICS</span>
+              <span class="hero-brand-title">RAWSTATE // DROP 04</span>
+              <span class="hero-brand-sub">CONCRETE UTILITY &amp; TYPE-04 HARDWARE</span>
             </div>
           </div>
           <h1 class="hero-title">
-            FORGED<br />
-            <em class="serif-italic">in</em> SHADOW.
+            BUILT FOR<br />
+            <span class="accent-word">THE DROP.</span>
           </h1>
           <p class="hero-lead">
-            580GSM washed obsidian fleece, 3-layer storm membranes, and tarnished Grade-5 CNC
-            hardware anchored around the Type-04 crest.
+            580GSM enzyme-washed fleece, 3-layer storm shells, and Grade-5 CNC buckle hardware
+            calibrated around the rotatable Type-04 monolith.
           </p>
           <div class="hero-actions">
-            <a href="#act-drop" id="explore-drop-btn" class="primary-cta">ENTER THE CRYPT</a>
+            <a href="#act-drop" id="explore-drop-btn" class="primary-cta">SHOP DROP 04</a>
             <a href="#act-deconstruct" id="explore-deconstruct-btn" class="secondary-cta"
-              >DECONSTRUCT RELIC</a
+              >INSPECT 3D RIG</a
             >
+            <button type="button" id="mobile-3d-toggle" class="secondary-cta mobile-only-cta" hidden>
+              LOAD LIVE 3D
+            </button>
           </div>
         </div>
         <div class="hero-scroll-cue">
-          <span>MOVE CURSOR TO INSPECT</span>
+          <span>DRAG RIG TO ORBIT // HOVER FOR TELEMETRY</span>
           <span>SCROLL TO DECONSTRUCT ↓</span>
         </div>
       </section>
 
       <section id="act-deconstruct" class="act act-deconstruct">
-        <div class="deconstruct-panel goth-frame ui-interactive">
-          <p class="eyebrow">02 † HARDWARE DECONSTRUCTION</p>
-          <h2 class="section-title">
-            BUILT LIKE <em class="serif-italic">armor</em>, WORN AT NIGHT.
-          </h2>
+        <div class="deconstruct-panel brutal-panel ui-interactive">
+          <p class="eyebrow">02 // HARDWARE DECONSTRUCTION</p>
+          <h2 class="section-title">MILLED FOR <span class="accent-inline">IMPACT</span>.</h2>
           <p class="section-sub">
-            Tap a 3D pin on the exploded relic—or select an assembly below—to inspect tolerances
-            forged into Issue 04 silhouettes.
+            Click a pinned 3D node on the exploded monolith—or toggle an assembly below—to inspect
+            tolerances built into Issue 04 silhouettes.
           </p>
           <div class="spec-tabs" id="spec-tabs" role="tablist" aria-label="Artifact sub-assemblies">
             <button type="button" class="spec-tab is-active" data-hotspot="core">01 CORE</button>
@@ -243,10 +210,10 @@
           </div>
           <div id="hotspot-readout" class="spec-readout">
             <div class="spec-readout-code">SPEC // 01</div>
-            <h3 id="hotspot-title">HORNED NOCTURNE CORE</h3>
+            <h3 id="hotspot-title">CNC CARAPACE CORE</h3>
             <p id="hotspot-detail">
-              Blackened bat-wing chassis crowned with devil horns, occult vein etching, and crimson
-              fang trident.
+              Forged 6061-T6 tactical buckle chassis with hazard stencil reliefs and matte
+              anodizing.
             </p>
           </div>
         </div>
@@ -255,19 +222,16 @@
       <section id="act-lab" class="act act-lab">
         <div id="lab-drag-zone" class="lab-drag-zone" aria-label="Drag horizontally to spin 3D model">
           <div class="drag-reticle">
-            <span>360° ALTAR STAGE</span>
+            <span>360° ORBIT STAGE</span>
             <span>DRAG HORIZONTALLY TO ROTATE</span>
           </div>
         </div>
 
-        <div class="lab-panel goth-frame ui-interactive">
-          <p class="eyebrow">03 † ALCHEMY MATERIAL LAB</p>
-          <h2 class="section-title">
-            FINISH <em class="serif-italic">calibration</em>.
-          </h2>
+        <div class="lab-panel brutal-panel ui-interactive">
+          <p class="eyebrow">03 // MATERIAL LAB</p>
+          <h2 class="section-title">FINISH <span class="accent-inline">SWITCHER</span>.</h2>
           <p class="section-sub">
-            Switch real-time PBR surface calibrations on the Type-04 relic under nocturnal AgX
-            studio optics.
+            Swap live PBR surface calibrations across the Type-04 monolith under studio AgX optics.
           </p>
           <div class="preset-grid" id="preset-grid" role="group" aria-label="Material finishes">
             <button type="button" class="preset-btn is-active" data-preset="obsidian">
@@ -297,11 +261,11 @@
         </div>
       </section>
 
-      <section id="act-drop" class="act act-drop goth-crypt">
+      <section id="act-drop" class="act act-drop gallery-brutalist">
         <div class="section-header ui-interactive">
           <div>
-            <p class="eyebrow">04 † CAPSULE DROP 04</p>
-            <h2 class="section-title">LIMITED <em class="serif-italic">issue</em> CRYPT.</h2>
+            <p class="eyebrow">04 // CAPSULE DROP 04</p>
+            <h2 class="section-title">DROP 04 // <span class="accent-inline">GRID</span>.</h2>
           </div>
           <div class="store-utility-row">
             <div class="filter-bar" role="group" aria-label="Filter capsule pieces">
@@ -326,21 +290,21 @@
       </section>
 
       <section id="act-vault" class="act act-vault">
-        <div class="vault-banner goth-frame ui-interactive">
+        <div class="vault-banner brutal-panel ui-interactive">
           <div>
-            <p class="eyebrow">05 † VAULT 04 + ARCHIVE MANIFESTO</p>
+            <p class="eyebrow">05 // VAULT 04 + ARCHIVE</p>
             <h2 class="section-title">
-              PRIORITY <em class="serif-italic">dispatch</em> SANCTUM.
+              PRIORITY <span class="accent-inline">DISPATCH</span> ACCESS.
             </h2>
             <p class="section-sub">
-              Unlock priority-dispatch stamping across Capsule 04 orders using access key
+              Unlock priority stamping across Drop 04 orders using access key
               <strong>RAW04</strong> or your email.
             </p>
           </div>
-          <button type="button" id="footer-vault-btn" class="primary-cta">ENTER VAULT 04</button>
+          <button type="button" id="footer-vault-btn" class="primary-cta">UNLOCK VAULT 04</button>
         </div>
 
-        <div id="manifesto-carousel" class="manifesto-carousel goth-frame ui-interactive">
+        <div id="manifesto-carousel" class="manifesto-carousel brutal-panel ui-interactive">
           <div class="carousel-stage">
             <img id="carousel-img" src="/images/lookbook-01.png" alt="RAWSTATE Archive Slide" />
             <div class="carousel-scrim">
@@ -362,81 +326,71 @@
           </div>
         </div>
 
+        <div class="stockists-section brutal-panel ui-interactive">
+          <div class="stockists-head">
+            <div>
+              <p class="eyebrow">WORLD // FLAGSHIPS &amp; STOCKISTS</p>
+              <h3 class="stockists-title">DROP 04 PHYSICAL DOORS</h3>
+            </div>
+            <button
+              type="button"
+              id="easter-egg-trigger"
+              class="easter-trigger-btn"
+              title="Diagnostic schematic"
+              aria-label="Open prototype CAMO-04 schematic"
+            >
+              [// 404-SYS]
+            </button>
+          </div>
+          <div id="stockists-grid" class="stockists-grid"></div>
+        </div>
+
         <footer class="site-footer-grid ui-interactive">
           <div class="footer-col footer-newsletter">
             <div class="footer-brand">
               <svg
                 class="brand-crest"
                 viewBox="0 0 64 64"
-                width="58"
-                height="58"
+                width="48"
+                height="48"
                 fill="none"
                 aria-hidden="true"
               >
                 <path
-                  d="M32 3 Q21 10 10 18 L12 36 Q18 50 32 61 Q46 50 52 36 L54 18 Q43 10 32 3 Z"
-                  fill="rgba(11, 11, 14, 0.92)"
+                  d="M14 4 H50 L60 14 V50 L50 60 H14 L4 50 V14 Z"
+                  fill="rgba(16, 16, 19, 0.94)"
                   stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linejoin="round"
+                  stroke-width="2.4"
                 />
                 <path
-                  d="M32 8 Q23 14 15 20.5 L16.5 34.5 Q21.5 46 32 55.5 Q42.5 46 47.5 34.5 L49 20.5 Q41 14 32 8 Z"
-                  stroke="rgba(234, 230, 222, 0.42)"
-                  stroke-width="1.2"
-                />
-                <path
-                  d="M17 25 Q24.5 19 32 14 Q39.5 19 47 25 M20 39 L32 49 L44 39"
-                  stroke="rgba(234, 230, 222, 0.48)"
-                  stroke-width="1.2"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M32 10 L35 16 L33.8 24.2 L45 23.2 L50 21.5 L47.5 27 L50 32.5 L45 30.8 L33.8 29.8 L33.4 44 L32 54 L30.6 44 L30.2 29.8 L19 30.8 L14 32.5 L16.5 27 L14 21.5 L19 23.2 L30.2 24.2 L29 16 Z"
-                  fill="#c91e32"
-                  stroke="#e62e45"
-                  stroke-width="0.9"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M22 10 L24 5 L27 9 M42 10 L40 5 L37 9 M30 4.5 L32 1.8 L34 4.5"
-                  stroke="currentColor"
+                  d="M18 12 H46 M18 52 H46 M12 18 V46 M52 18 V46"
+                  stroke="rgba(244, 242, 238, 0.32)"
                   stroke-width="1.4"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
                 />
+                <path d="M32 14 L46 32 L32 50 L18 32 Z" fill="#ff5a36" />
                 <path
-                  d="M26 21 L22 17 M38 21 L42 17 M26 33 L22 37 M38 33 L42 37"
+                  d="M32 23 L39 32 L32 41 L25 32 Z"
+                  fill="#0a0a0a"
                   stroke="currentColor"
-                  stroke-width="1.3"
-                  stroke-linecap="round"
+                  stroke-width="1.5"
                 />
                 <path
-                  d="M32 22.5 L36.5 27 L32 31.5 L27.5 27 Z"
-                  fill="#050506"
-                  stroke="currentColor"
-                  stroke-width="1.35"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M7.5 22 L10 18 L8.5 29 M56.5 22 L54 18 L55.5 29 M28 57.5 L32 62.5 L36 57.5"
-                  stroke="#c91e32"
-                  stroke-width="1.35"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                  d="M4 18 H10 M54 18 H60 M4 46 H10 M54 46 H60 M32 4 V12 M32 52 V60"
+                  stroke="#ff5a36"
+                  stroke-width="2"
                 />
               </svg>
               <span class="brand-lockup">
                 <span class="brand-title-word">RAWSTATE</span>
                 <span class="brand-subtitle-row"
-                  ><span class="brand-dagger">†</span> NOCTURNAL ARCHIVE
+                  ><span class="brand-dagger">//</span> ISSUE
                   <span class="brand-issue">04</span></span
                 >
               </span>
               <span class="sr-only">RAWSTATE // 04</span>
             </div>
             <p class="footer-copy">
-              Register for encrypted Issue 05 capsule coordinates and private vault keys.
+              Register for encrypted Issue 05 capsule coordinates and priority keys.
             </p>
             <form id="footer-newsletter-form" class="newsletter-form" novalidate>
               <input
@@ -452,17 +406,17 @@
 
           <div class="footer-col">
             <h4>SYSTEM</h4>
-            <a href="#act-hero">01 TYPE-04 RELIC</a>
+            <a href="#act-hero">01 TYPE-04 RIG</a>
             <a href="#act-deconstruct">02 HARDWARE SPECS</a>
             <a href="#act-lab">03 MATERIAL LAB</a>
-            <a href="#act-drop">04 CAPSULE CRYPT</a>
+            <a href="#act-drop">04 DROP GRID</a>
           </div>
 
           <div class="footer-col">
             <h4>CLIENT CARE</h4>
             <button type="button" id="footer-fit-btn" class="footer-link-btn">FIT ARCHITECTURE</button>
             <a href="#act-drop">EXPRESS DISPATCH ($300+)</a>
-            <a href="#act-vault">ISSUE 04 CARE PROTOCOL</a>
+            <a href="#act-vault">ISSUE 04 STOCKISTS</a>
           </div>
 
           <div class="footer-col">
@@ -483,7 +437,7 @@
               <option value="EUR">EUROPE · EUR (€)</option>
               <option value="JPY">TOKYO · JPY (¥)</option>
             </select>
-            <span class="footer-meta-note">NOCTURNAL ARCHIVE 2026</span>
+            <span id="perf-telemetry-note" class="footer-meta-note">FMP READY // UTC SYNC</span>
           </div>
         </footer>
       </section>
@@ -491,7 +445,7 @@
 
     <aside id="bag-drawer" class="drawer" aria-hidden="true" aria-label="Shopping Bag">
       <div id="bag-backdrop" class="drawer-backdrop"></div>
-      <div class="drawer-panel goth-frame">
+      <div class="drawer-panel brutal-panel">
         <div class="drawer-header">
           <div>
             <p class="eyebrow">CAPSULE 04 // ORDER BAG</p>
@@ -526,7 +480,7 @@
 
     <div id="vault-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="vault-title">
       <div id="vault-backdrop" class="modal-backdrop"></div>
-      <div class="modal-panel goth-frame">
+      <div class="modal-panel brutal-panel">
         <div class="modal-header">
           <div>
             <p class="eyebrow">EARLY ACCESS // VAULT 04</p>
@@ -561,7 +515,7 @@
       aria-labelledby="fv-title"
     >
       <div id="fv-backdrop" class="modal-backdrop"></div>
-      <div class="modal-panel modal-panel-wide goth-frame">
+      <div class="modal-panel modal-panel-wide brutal-panel">
         <div class="modal-header">
           <div>
             <p class="eyebrow">RAWSTATE // CLIENT DOSSIER</p>
@@ -611,6 +565,48 @@
             <button type="submit" class="primary-cta">VERIFY AUTHENTICITY</button>
           </form>
           <div id="serial-result" class="serial-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="easter-egg-modal"
+      class="modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-labelledby="egg-title"
+    >
+      <div id="egg-backdrop" class="modal-backdrop"></div>
+      <div class="modal-panel modal-panel-wide brutal-panel camo-surface">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">404 // QUARANTINED ARCHIVE PROTOTYPE</p>
+            <h2 id="egg-title">CAMO-04 // OVERRIDE SPEC</h2>
+          </div>
+          <button type="button" id="egg-close" class="icon-close" aria-label="Close archive override">
+            ✕
+          </button>
+        </div>
+        <div class="egg-body">
+          <div class="egg-schematic">
+            <img
+              src="/images/lookbook-02.png"
+              alt="Prototype CNC buckle macro detail"
+              loading="lazy"
+            />
+          </div>
+          <div class="egg-copy">
+            <p class="modal-desc">
+              Hidden pattern room unlocked. Per Issue 04 restraint discipline, digital camo plates
+              remain quarantined exclusively to boot sequences, hard-cut wipes, and archive
+              override nodes.
+            </p>
+            <div class="egg-telemetry-list">
+              <div><span>ACCESS KEY</span><strong>RAW04</strong></div>
+              <div><span>SAMPLE TAG</span><strong>RS04-042 / RS04-881</strong></div>
+              <div><span>STATUS</span><strong class="utility-live">QUARANTINE ACTIVE</strong></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

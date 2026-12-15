@@ -4,6 +4,7 @@ export const BAG_STORAGE_KEY = 'rawstate_04_bag_v1';
 export const VAULT_STORAGE_KEY = 'rawstate_04_vault_v1';
 export const WISHLIST_STORAGE_KEY = 'rawstate_04_wishlist_v1';
 export const NEWSLETTER_STORAGE_KEY = 'rawstate_04_newsletter_v1';
+export const INTRO_SKIP_STORAGE_KEY = 'rawstate_04_intro_skipped_v1';
 
 const CURRENCY_CONFIG = {
   USD: { symbol: '$', rate: 1 },
@@ -32,6 +33,8 @@ export const CAPSULE_PRODUCTS = [
       'Architectural dropped-shoulder silhouette cut from enzyme-washed heavyweight fleece with matte anodized hardware.',
     image: '/images/hoodie-01.png',
     sizes: ['S', 'M', 'L', 'XL'],
+    initialStock: 34,
+    totalEdition: 150,
     colorway: 'OBSIDIAN WASH',
     fitSpecs: {
       silhouette: 'BOXY DROP SHOULDER',
@@ -51,6 +54,8 @@ export const CAPSULE_PRODUCTS = [
       'Seam-sealed weatherproof outer shell engineered with articulated storm cuffs, high collar baffle, and signal pulls.',
     image: '/images/shell-02.png',
     sizes: ['S', 'M', 'L', 'XL'],
+    initialStock: 18,
+    totalEdition: 80,
     colorway: 'MATTE STORM',
     fitSpecs: {
       silhouette: 'ARTICULATED TECH LAYER',
@@ -70,6 +75,8 @@ export const CAPSULE_PRODUCTS = [
       'Box-fit raw-hem jersey treated in mineral wash with high-density metallic schematic back print and ribbed collar.',
     image: '/images/tee-03.png',
     sizes: ['S', 'M', 'L', 'XL'],
+    initialStock: 52,
+    totalEdition: 200,
     colorway: 'CHARCOAL FADED',
     fitSpecs: {
       silhouette: 'CROPPED BOXY FIT',
@@ -89,6 +96,8 @@ export const CAPSULE_PRODUCTS = [
       'Articulated knee-pleat trousers crafted from abrasion-resistant weave with magnetic waist cinch and zippered gussets.',
     image: '/images/cargo-04.png',
     sizes: ['S', 'M', 'L', 'XL'],
+    initialStock: 27,
+    totalEdition: 120,
     colorway: 'CARBON BLACK',
     fitSpecs: {
       silhouette: 'WIDE ARTICULATED DRAPE',
@@ -111,7 +120,7 @@ export const MATERIAL_PRESETS = {
     roughness: 0.52,
     clearcoat: 0.25,
     iridescence: 0.15,
-    accentHex: '#c91e32',
+    accentHex: '#ff5a36',
   },
   chrome: {
     id: 'chrome',
@@ -160,24 +169,55 @@ export const HOTSPOTS = [
     index: '01',
     label: '01 CORE',
     partKey: 'corePlate',
-    specTitle: 'HORNED NOCTURNE CORE',
-    specDetail: 'Blackened bat-wing chassis crowned with devil horns, occult vein etching, and crimson fang trident.',
+    specTitle: 'CNC CARAPACE CORE',
+    specDetail: 'Forged 6061-T6 tactical buckle chassis with hazard stencil reliefs and matte anodizing.',
   },
   {
     id: 'ring',
     index: '02',
     label: '02 RING',
     partKey: 'gimbalRing',
-    specTitle: 'CROWN OF THORNS COLLAR',
-    specDetail: '8-spire blackened steel thorn halo locked by 8 instanced stiletto vampire fangs.',
+    specTitle: 'GRADE-5 TITANIUM COLLAR',
+    specDetail: 'Stepped CNC gimbal collar anchored by 8 instanced Torx fasteners for zero-play torque.',
   },
   {
     id: 'seal',
     index: '03',
     label: '03 SEAL',
     partKey: 'shieldArc',
-    specTitle: 'OBSIDIAN CRESCENT SCYTHE',
-    specDetail: 'Tinted translucent obsidian scythe arc forged for nocturnal storm shell lockup.',
+    specTitle: 'BALLISTIC VISOR ARC',
+    specDetail: 'Hydrophobic smoked polycarbonate blade engineered for 3-layer storm shell integration.',
+  },
+];
+
+export const STOCKISTS = [
+  {
+    city: 'TOKYO // SHIBUYA',
+    address: '1-23-8 JINNAN, SHIBUYA-KU',
+    hours: '11:00 – 20:00 JST',
+    status: 'LIVE ALLOCATION',
+    coords: '35.6620° N · 139.6987° E',
+  },
+  {
+    city: 'LONDON // SOHO',
+    address: '14 BREWER ST, W1F 0SH',
+    hours: '11:00 – 19:00 GMT',
+    status: 'DROP 04 IN-STORE',
+    coords: '51.5122° N · 0.1345° W',
+  },
+  {
+    city: 'NEW YORK // MERCER',
+    address: '96 MERCER ST, SOHO NY 10012',
+    hours: '11:00 – 19:00 EST',
+    status: 'LIMITED RUNS',
+    coords: '40.7235° N · 73.9994° W',
+  },
+  {
+    city: 'SEOUL // SEONGSU',
+    address: '42 YEONMUJANG-GIL, SEONGDONG',
+    hours: '12:00 – 20:30 KST',
+    status: 'POP-UP ARCHIVE',
+    coords: '37.5446° N · 127.0560° E',
   },
 ];
 

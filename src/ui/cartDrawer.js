@@ -147,8 +147,10 @@ export function mountCartDrawer(
   elements,
   store,
   getVaultStatus = () => false,
-  getCurrency = () => 'USD'
+  getCurrency = () => 'USD',
+  options = {}
 ) {
+  const { onChange = null } = options;
   const {
     drawer,
     toggleBtn,
@@ -238,10 +240,20 @@ export function mountCartDrawer(
     const btn = e.target.closest('button[data-action]');
     if (!btn) return;
     const { action, id, size } = btn.dataset;
-    if (action === 'inc') store.updateQty(id, size, 1);
+    if (action === 'inc') {
+      const product = PRODUCT_BY_ID.get(id);
+      const totalInBag = store
+        .getItems()
+        .filter((i) => i.id === id)
+        .reduce((acc, i) => acc + i.qty, 0);
+      if (!product || totalInBag < product.initialStock) {
+        store.updateQty(id, size, 1);
+      }
+    }
     if (action === 'dec') store.updateQty(id, size, -1);
     if (action === 'remove') store.removeItem(id, size);
     render();
+    onChange?.();
   });
 
   checkoutBtn?.addEventListener('click', () => {
@@ -251,6 +263,7 @@ export function mountCartDrawer(
     const priorityTag = getVaultStatus() ? ' // PRIORITY DISPATCH' : '';
     store.clear();
     render();
+    onChange?.();
     if (receiptEl) {
       receiptEl.textContent = `DROP RESERVATION CONFIRMED // ORDER #${orderCode}${priorityTag}`;
     }

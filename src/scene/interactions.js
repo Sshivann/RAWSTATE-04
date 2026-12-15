@@ -66,6 +66,16 @@ export function createInteractions({
     pointer.x = ndc.x;
     pointer.y = ndc.y;
 
+    // Allow direct horizontal drag orbit on open 3D hero/deconstruct canvas once drag exceeds tap jitter.
+    if (downPoint && !dragging) {
+      const moved = Math.hypot(e.clientX - downPoint.x, e.clientY - downPoint.y);
+      if (moved >= 5) {
+        const dx = e.clientX - downPoint.lastX;
+        targetYaw += dx * 0.0085;
+      }
+      downPoint.lastX = e.clientX;
+    }
+
     if (isInteractiveTarget(e.target)) {
       mouse.set(10, 10);
     } else {
@@ -78,7 +88,7 @@ export function createInteractions({
       downPoint = null;
       return;
     }
-    downPoint = { x: e.clientX, y: e.clientY };
+    downPoint = { x: e.clientX, y: e.clientY, lastX: e.clientX };
   }
 
   function onPointerUp(e) {

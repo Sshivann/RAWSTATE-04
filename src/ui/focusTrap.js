@@ -37,3 +37,54 @@ export function handleFocusTrapTab(event, container) {
     first.focus();
   }
 }
+
+/**
+ * Manage open/close, Escape dismissal, and Tab focus trapping for a dialog overlay.
+ */
+export function mountModalController({ modal, backdrop, closeBtn, focusTarget = null }) {
+  let lastFocusedEl = null;
+
+  function open(openerEl = null) {
+    if (!modal) return;
+    lastFocusedEl =
+      openerEl instanceof HTMLElement
+        ? openerEl
+        : document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    (focusTarget || closeBtn)?.focus?.();
+  }
+
+  function close() {
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    lastFocusedEl?.focus?.();
+    lastFocusedEl = null;
+  }
+
+  function onKeydown(e) {
+    if (!modal?.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
+      close();
+      return;
+    }
+    handleFocusTrapTab(e, modal.querySelector('.modal-panel') || modal);
+  }
+
+  closeBtn?.addEventListener('click', close);
+  backdrop?.addEventListener('click', close);
+  window.addEventListener('keydown', onKeydown);
+
+  return {
+    open,
+    close,
+    destroy: () => {
+      closeBtn?.removeEventListener('click', close);
+      backdrop?.removeEventListener('click', close);
+      window.removeEventListener('keydown', onKeydown);
+    },
+  };
+}

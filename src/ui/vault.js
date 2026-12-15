@@ -1,8 +1,17 @@
 import { VAULT_CODE, VAULT_STORAGE_KEY } from '../data/products.js';
 import { handleFocusTrapTab } from './focusTrap.js';
 
-const DROP_WINDOW_MS = 72 * 60 * 60 * 1000;
+const DROP_CYCLE_MS = 72 * 60 * 60 * 1000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * Resolve a deterministic global 72-hour UTC drop boundary ahead of `nowMs`
+ * so all visitors share an identical load-bearing release window.
+ */
+export function computeSharedDropEndMs(nowMs = Date.now()) {
+  const safeNow = Number.isFinite(nowMs) ? nowMs : Date.now();
+  return Math.ceil((safeNow + 1) / DROP_CYCLE_MS) * DROP_CYCLE_MS;
+}
 
 function pad2(num) {
   return String(Math.max(0, Math.floor(num))).padStart(2, '0');
@@ -62,7 +71,7 @@ export function mountVault(elements, customStorage = null) {
 
   let state = {
     unlocked: false,
-    dropEndsAt: Date.now() + DROP_WINDOW_MS,
+    dropEndsAt: computeSharedDropEndMs(Date.now()),
   };
 
   if (storage) {

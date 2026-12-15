@@ -9,6 +9,7 @@ export function mountCatalog(gridEl, products, onAdd, options = {}) {
     onSaveToggle = null,
     savedIds = [],
     currency = 'USD',
+    stockRemaining = null,
   } = options;
 
   const savedSet = new Set(savedIds);
@@ -38,10 +39,19 @@ export function mountCatalog(gridEl, products, onAdd, options = {}) {
       .join('');
 
     const fit = product.fitSpecs || {};
+    const total = Number.isFinite(product.totalEdition) ? product.totalEdition : 150;
+    const defaultLeft = Number.isFinite(product.initialStock) ? product.initialStock : 30;
+    const remaining =
+      stockRemaining && Object.prototype.hasOwnProperty.call(stockRemaining, product.id)
+        ? Math.max(0, stockRemaining[product.id])
+        : defaultLeft;
+    const isSoldOut = remaining <= 0;
+    const stockBadgeText = isSoldOut ? 'SOLD OUT // 00' : `${remaining} / ${total} LEFT`;
 
     card.innerHTML = `
       <div class="product-media">
         <span class="product-sku">${product.sku}</span>
+        <span class="product-stock${isSoldOut ? ' is-sold-out' : ''}">${stockBadgeText}</span>
         <button
           type="button"
           class="save-item-btn${isSaved ? ' is-saved' : ''}"
@@ -49,8 +59,8 @@ export function mountCatalog(gridEl, products, onAdd, options = {}) {
           aria-label="Save ${product.title}"
           title="Save piece"
         >
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6Z" />
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 4H18V21L12 16.5L6 21V4Z" />
           </svg>
         </button>
         <img
@@ -70,7 +80,7 @@ export function mountCatalog(gridEl, products, onAdd, options = {}) {
         <button type="button" class="spec-toggle-btn" aria-label="Toggle spec blueprint for ${product.title}">
           SPEC
         </button>
-        <button type="button" class="quick-add-btn" aria-label="Quick add ${product.title} to bag" title="Quick add size ${activeSize}">
+        <button type="button" class="quick-add-btn" aria-label="Quick add ${product.title} to bag" title="Quick add size ${activeSize}"${isSoldOut ? ' disabled' : ''}>
           +
         </button>
       </div>
@@ -85,7 +95,7 @@ export function mountCatalog(gridEl, products, onAdd, options = {}) {
           <div class="size-matrix" role="group" aria-label="Select size for ${product.title}">
             ${sizeButtonsHtml}
           </div>
-          <button type="button" class="add-bag-btn">ADD TO BAG</button>
+          <button type="button" class="add-bag-btn"${isSoldOut ? ' disabled' : ''}>${isSoldOut ? 'SOLD OUT' : 'ADD TO BAG'}</button>
         </div>
       </div>
     `;
@@ -118,13 +128,13 @@ export function mountCatalog(gridEl, products, onAdd, options = {}) {
       }
 
       const quickAddBtn = e.target.closest('.quick-add-btn');
-      if (quickAddBtn && typeof onAdd === 'function') {
+      if (quickAddBtn && !quickAddBtn.disabled && !isSoldOut && typeof onAdd === 'function') {
         onAdd(product.id, activeSize);
         return;
       }
 
       const addBtn = e.target.closest('.add-bag-btn');
-      if (addBtn && typeof onAdd === 'function') {
+      if (addBtn && !addBtn.disabled && !isSoldOut && typeof onAdd === 'function') {
         onAdd(product.id, activeSize);
       }
     });

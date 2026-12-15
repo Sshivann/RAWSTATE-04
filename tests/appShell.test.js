@@ -57,18 +57,29 @@ describe('5-Act App Shell & Fallback Bootstrap', () => {
       expect(document.getElementById(id)).toBeTruthy();
     }
 
-    expect(document.getElementById('act-drop').classList.contains('goth-crypt')).toBe(true);
-    expect(html).toMatch(/UnifrakturMaguntia/);
-    expect(html).toMatch(/Cinzel/);
+    expect(document.getElementById('act-drop').classList.contains('gallery-brutalist')).toBe(true);
+    expect(document.getElementById('act-drop').classList.contains('goth-crypt')).toBe(false);
+    expect(html).toMatch(/Barlow\+Condensed|Space\+Grotesk/);
+    expect(html).toMatch(/JetBrains\+Mono/);
+    expect(html).not.toMatch(/UnifrakturMaguntia/);
+
+    expect(document.getElementById('skip-preloader-btn')).toBeTruthy();
+    expect(document.getElementById('sound-toggle')).toBeTruthy();
+    expect(document.getElementById('stockists-grid')).toBeTruthy();
+    expect(document.getElementById('easter-egg-modal')).toBeTruthy();
+    expect(document.getElementById('mobile-3d-toggle')).toBeTruthy();
 
     expect(document.querySelector('.brand-mark svg.brand-crest')).toBeTruthy();
-    expect(document.querySelectorAll('.brand-mark svg.brand-crest path').length).toBeGreaterThanOrEqual(7);
+    expect(document.querySelectorAll('.brand-mark svg.brand-crest path').length).toBeGreaterThanOrEqual(4);
     expect(document.querySelector('.brand-mark .brand-title-word')?.textContent).toContain('RAWSTATE');
     expect(document.querySelector('.hero-brand-banner svg.hero-crest-icon')).toBeTruthy();
     expect(document.querySelector('.footer-brand svg.brand-crest')).toBeTruthy();
     expect(document.getElementById('hotspot-layer').getAttribute('aria-hidden')).toBe('true');
     const css = fs.readFileSync(path.resolve(process.cwd(), 'src/style.css'), 'utf-8');
-    expect(css).toMatch(/--accent:\s*#c91e32/i);
+    expect(css).toMatch(/--bg-primary:\s*#0a0a0a/i);
+    expect(css).toMatch(/--accent:\s*#ff5a36/i);
+    expect(css).not.toMatch(/#c91e32/i);
+    expect(css).toMatch(/clip-path:\s*inset\(/i);
     expect(css).toMatch(/#hotspot-layer\s*\{[^}]*visibility:\s*hidden/s);
     expect(css).toMatch(/#hotspot-layer\.is-visible\s*\{[^}]*visibility:\s*visible/s);
   });

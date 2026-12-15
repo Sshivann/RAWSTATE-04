@@ -84,10 +84,40 @@ export function createBlobShadowTexture() {
   return texture;
 }
 
+const GRAIN_VERTEX_SHADER = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = vec4(position.xy, 0.0, 1.0);
+  }
+`;
+
+const GRAIN_FRAGMENT_SHADER = /* glsl */ `
+  uniform float uTime;
+  uniform float uIntensity;
+  uniform vec2 uResolution;
+  varying vec2 vUv;
+
+  float hash12(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+  }
+
+  void main() {
+    vec2 pixelCoord = vUv * uResolution + vec2(fract(uTime * 19.7) * 113.0, fract(uTime * 31.3) * 197.0);
+    float n = hash12(pixelCoord) - 0.5;
+    float scan = sin(vUv.y * uResolution.y * 0.85 + uTime * 8.0) * 0.08;
+    float lum = (n + scan) * uIntensity;
+    gl_FragColor = vec4(vec3(0.5 + lum), abs(lum) * 1.45);
+  }
+`;
+
 /**
- * Initialize the studio-lit WebGL renderer, camera, environment, and ground contact shadow.
+ * Initialize the studio-lit WebGL renderer, camera, environment, GLSL film grain pass, and contact shadow.
  */
-export function createScene(canvas) {
+export function createScene(canvas, options = {}) {
+  const { enableGrain = true, reducedMotion = false } = options;
   const width = window.innerWidth || 1440;
   const height = window.innerHeight || 900;
   const aspect = width / height;
@@ -97,13 +127,15 @@ export function createScene(canvas) {
     antialias: true,
     powerPreference: 'high-performance',
   });
+  renderer.autoClear = false;
+  renderer.info.autoReset = false;
   renderer.setSize(width, height);
   renderer.setPixelRatio(computePixelRatio(window.devicePixelRatio, width));
   renderer.toneMapping = THREE.AgXToneMapping;
   renderer.toneMappingExposure = 1.15;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#050506');
+  scene.background = new THREE.Color('#0a0a0a');
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   const roomEnv = new RoomEnvironment();
@@ -120,15 +152,36 @@ export function createScene(canvas) {
   keyLight.castShadow = false;
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight('#7c6b94', 0.85);
+  const rimLight = new THREE.DirectionalLight('#8ea4c8', 0.85);
   rimLight.position.set(-4, 2, -4);
   rimLight.castShadow = false;
   scene.add(rimLight);
 
-  const crimsonRim = new THREE.DirectionalLight('#a81026', 1.2);
-  crimsonRim.position.set(2.5, -4, 1.5);
-  crimsonRim.castShadow = false;
-  scene.add(crimsonRim);
+  const hazardRim = new THREE.DirectionalLight('#ff5a36', 0.72);
+  hazardRim.position.set(2.5, -3.5, 1.5);
+  hazardRim.castShadow = false;
+  scene.add(hazardRim);
+
+  // Fullscreen GPU GLSL film grain shader pass (connective texture per roadmap).
+  let grainEnabled = Boolean(enableGrain);
+  const grainScene = new THREE.Scene();
+  const grainCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const grainUniforms = {
+    uTime: { value: 1.0 },
+    uIntensity: { value: 0.055 },
+    uResolution: { value: new THREE.Vector2(width, height) },
+  };
+  const grainGeo = new THREE.PlaneGeometry(2, 2);
+  const grainMat = new THREE.ShaderMaterial({
+    vertexShader: GRAIN_VERTEX_SHADER,
+    fragmentShader: GRAIN_FRAGMENT_SHADER,
+    uniforms: grainUniforms,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+  });
+  const grainQuad = new THREE.Mesh(grainGeo, grainMat);
+  grainScene.add(grainQuad);
 
   const shadowTex = createBlobShadowTexture();
   const shadowGeo = new THREE.PlaneGeometry(4.4, 4.4);
@@ -152,7 +205,14 @@ export function createScene(canvas) {
     const dt = lastTime === 0 ? 0.016 : Math.min((time - lastTime) / 1000, 0.1);
     lastTime = time;
     if (loopCallback) loopCallback(dt, time);
+    renderer.info.reset();
+    renderer.clear();
     renderer.render(scene, camera);
+    if (grainEnabled) {
+      grainUniforms.uTime.value = reducedMotion ? 1.0 : time * 0.001;
+      renderer.clearDepth();
+      renderer.render(grainScene, grainCamera);
+    }
   }
 
   function setLoopCallback(fn) {
@@ -181,11 +241,18 @@ export function createScene(canvas) {
     camera.updateProjectionMatrix();
     renderer.setSize(nextW, nextH);
     renderer.setPixelRatio(computePixelRatio(window.devicePixelRatio, nextW));
+    grainUniforms.uResolution.value.set(nextW, nextH);
     return computeCameraZ(nextAspect);
+  }
+
+  function setGrainEnabled(nextEnabled) {
+    grainEnabled = Boolean(nextEnabled);
   }
 
   function dispose() {
     renderer.setAnimationLoop(null);
+    grainGeo.dispose();
+    grainMat.dispose();
     shadowGeo.dispose();
     shadowMat.dispose();
     shadowTex.dispose();
@@ -200,6 +267,7 @@ export function createScene(canvas) {
     camera,
     shadowPlane,
     resize,
+    setGrainEnabled,
     setLoopCallback,
     setPaused,
     dispose,
